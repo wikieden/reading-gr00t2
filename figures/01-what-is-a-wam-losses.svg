@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">VLA 只学动作；WAM 多学“未来画面”，没有动作的人类视频也能算 loss</text>
+<text x="16.0" y="320.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">未来画面的标准答案就是同一段视频的后几帧，不需要任何动作标签。所以人类视频只进视频 loss，带动作的机器人数据两项都算。</text>
+<rect x="40.0" y="80.0" width="220.0" height="64.0" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" opacity="1"/>
+<text x="150.0" y="108.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="bold">人类视频</text>
+<text x="150.0" y="127.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal">有画面、没有机器人动作</text>
+<rect x="40.0" y="190.0" width="220.0" height="64.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="150.0" y="218.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="bold">UMI / 遥操作</text>
+<text x="150.0" y="237.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal">有画面、有机器人格式动作</text>
+<rect x="420.0" y="70.0" width="230.0" height="60.0" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" opacity="1"/>
+<text x="535.0" y="96.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="bold">未来画面 loss</text>
+<text x="535.0" y="115.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal">p(o_t+1:t+F | c)</text>
+<rect x="420.0" y="200.0" width="230.0" height="60.0" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" opacity="1"/>
+<text x="535.0" y="226.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="bold">动作 loss</text>
+<text x="535.0" y="245.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal">p(a | o_未来, c)</text>
+<line x1="260.0" y1="108.6" x2="420.0" y2="103.6" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="420.0,103.6 412.2,108.1 411.9,99.6" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="251.0" y1="190.0" x2="440.3" y2="130.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="440.3,130.0 434.0,136.4 431.5,128.4" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="260.0" y1="224.3" x2="420.0" y2="227.6" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="420.0,227.6 412.0,231.7 412.1,223.2" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="780.0" y="98.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#16a34a" text-anchor="middle" font-weight="bold">WAM 有</text>
+<text x="780.0" y="228.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="bold">VLA、WAM 都有</text>
+</svg>

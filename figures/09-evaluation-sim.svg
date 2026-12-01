@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">校准过的仿真能当日常筛选器：和真机排名高度相关</text>
+<text x="16.0" y="290.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">同一批策略在仿真和真机上各测一遍。任务进度、成功率、Bradley-Terry Elo 三种指标，仿真和真机的 Pearson r 都在 0.92–0.93。</text>
+<text x="220.0" y="100.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="end" font-weight="bold">任务进度</text>
+<rect x="230.0" y="70.0" width="520.8" height="22.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="756.8" y="86.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">Pearson r 0.93</text>
+<rect x="230.0" y="96.0" width="470.4" height="22.0" rx="3" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="706.4" y="112.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">Spearman ρ 0.84</text>
+<text x="220.0" y="164.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="end" font-weight="bold">成功率</text>
+<rect x="230.0" y="134.0" width="515.2" height="22.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="751.2" y="150.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">Pearson r 0.92</text>
+<rect x="230.0" y="160.0" width="498.4" height="22.0" rx="3" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="734.4" y="176.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">Spearman ρ 0.89</text>
+<text x="220.0" y="228.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="end" font-weight="bold">Bradley-Terry Elo</text>
+<rect x="230.0" y="198.0" width="520.8" height="22.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="756.8" y="214.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">Pearson r 0.93</text>
+<rect x="230.0" y="224.0" width="504.0" height="22.0" rx="3" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="740.0" y="240.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">Spearman ρ 0.9</text>
+</svg>

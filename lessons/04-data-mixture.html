@@ -208,6 +208,8 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-
 <p><strong>标注引擎 Flora</strong>（§4.2.4、附录 C.4）：三个模型——Flora-TempSeg 切动作时间段，Flora-Captioner 给每段写一句自足的祈使句指令，Flora-Rewarder 生成结果 / 稠密 / 量规奖励。先在人工标注上微调，再用 GRPO 在可验证奖励（时间 F1、边界准确率、覆盖度减事实错误）上训。WGO-Bench 时间分割 F1：Flora 50.3 vs 次好的 GPT-6 Astra 46.0；重标 40 万小时 Human-1M 约 2 天（L3853–L3895）。</p>
 <p><strong>例子：一句 T2 长什么样</strong>（原文例子，L3875）："hold tea leaves with right hand, pass tea leaves to left hand"——写明了手、动作、物体，脱离上下文也能读懂。</p>
 <p><strong>一句话</strong>：人类视频 = 画面 + 21 点手部姿态 + 头部位姿 + 两级语言；标注靠自研 Flora 自动打，规模才上得去。</p>
+<p><img alt="一段人类视频里有什么：画面 + 手 + 头 + 两级语言" src="../figures/04-data-mixture-annot.png" />
+<em>图 4-1 · 一段人类视频带的五层信息：画面、手部姿态、头部位姿、T1、T2</em></p>
 <h3 id="scaling-2026-11-15">第三步：scaling 实验怎么设计才算干净（2026-11-15）</h3>
 <p><strong>类比：只改一个变量的对照实验。</strong> 想知道"多看美食节目有没有用"，就得让四个学徒在后厨练同样的菜、同样的时长，只改他们看节目的量。</p>
 <p><strong>设定</strong>（附录 C.1.5 L3576–L3600）：</p>

@@ -248,6 +248,8 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-
 <p><strong>例子：重复插入</strong>（Fig. 7b，连续插 5 根网线 / 5 个充电器，20 次）：同一个 agent 框架下，把 SFT 策略换成 RL 后的策略——多网线 12/20 → 19/20，多充电器 2/20 → 20/20。agent 本身救不了"手上功夫不够"，RL 也救不了"顺序和恢复"。</p>
 <p><strong>还没解决的</strong>（§5 L1688、附录 G.3）：长程组装的 8 次失败里有 3 次是"螺丝没拧到底，GR00T 2 和 agent 都判断为完成"——<strong>验证细微物理状态</strong>仍是瓶颈；未来设想把部署中 agent 的纠正蒸馏回策略，形成自我改进闭环（G.3 L6556–L6588）。</p>
 <p><strong>一句话</strong>：97% 是预训练 + 纠错/RL + agent 三层叠出来的；下一道坎是"判断有没有真做完"。</p>
+<p><img alt="可靠性是三层叠出来的：预训练 → 纠错 / RL → agent" src="../figures/07-agentic-stack.png" />
+<em>图 7-1 · 预训练、纠错 / RL、agent 三层机制各把成功率推到多少</em></p>
 <h3 id="_2">动画演示：慢脑盯着、快手干活：一次掉件恢复</h3>
 <p><img alt="慢脑盯着、快手干活：一次掉件恢复" src="../animations/07-agent-loop.gif" /></p>
 <p>可交互版：<a href="../animations/07-agent-loop.html">animations/07-agent-loop.html</a>（▶ 播放、→ 单步、↺ 从头开始；无参数，可单步（时间线是示意））</p>

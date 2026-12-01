@@ -172,6 +172,8 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-
 </table>
 <p>取 <span class="arithmatex">\(\lambda_v=\lambda_a=1\)</span>：总 loss = <span class="arithmatex">\((0.30+0.40+0.35+0.25)+(0.20+0.50+0.60)=1.30+1.30=2.60\)</span>。样本 4 只贡献视频项。</p>
 <p><strong>一句话</strong>：Stage 1 只学看（视频），Stage 2 学看 + 动（有标签才算动作），Stage 3 把重心挪到机器人自己的数据。</p>
+<p><img alt="三阶段预训练：先学看，再学看 + 动，最后把重心挪到机器人" src="../figures/03-pretraining-recipe-stages.png" />
+<em>图 3-1 · 从视频 DiT 初始化，再走三个预训练阶段</em></p>
 <h3 id="2026-11-15_1">第二步：预训练怎么跑起来（2026-11-15）</h3>
 <p><strong>类比：2B 是"小车"，不用拆开装。</strong> 模型小到一张卡放得下全部参数，就不必像大模型那样把模型切到多张卡上（流水线、张量并行），每张卡各算各的 batch，只同步梯度。</p>
 <table>

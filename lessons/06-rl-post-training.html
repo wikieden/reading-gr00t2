@@ -237,6 +237,8 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-
 <p><strong>神经仿真的数字</strong>（§4.5.3）：DreamDojo 先在 YAM 8,310 条四视角 episode（约 226.8 h，含失败和恢复）+ DROID 57,773 条（约 273 h）上 mid-train，多视角拼成一张画布一起预测；再用每任务几百条成功/失败 rollout 适配。世界模型里 RL 后，<strong>在真机上</strong>测：4 个任务平均 43% → 72%；RoboLab 10 任务 51% → 71%。</p>
 <p><strong>为什么用稀疏奖励</strong>：稠密进度分标注贵，而且会被策略钻空子（L1404–L1405）。</p>
 <p><strong>一句话</strong>：GRPO 负责探索出成功，自模仿把成功稳稳地学回来（效果最好），残差 RL 不碰底模型，世界模型让"练"不占真机。</p>
+<p><img alt="四个精细任务上的 RL 后训练：GRPO 自模仿最好" src="../figures/06-rl-post-training-routes.png" />
+<em>图 6-1 · 四个精细任务上 SFT、残差 RL、GRPO、GRPO 自模仿的成功率</em></p>
 <h3 id="cps">动画演示：CPS 让去噪能探索，带记忆的基线让全对的组也有信号</h3>
 <p><img alt="CPS 让去噪能探索，带记忆的基线让全对的组也有信号" src="../animations/06-cps-grpo.gif" /></p>
 <p>可交互版：<a href="../animations/06-cps-grpo.html">animations/06-cps-grpo.html</a>（▶ 播放、→ 单步、↺ 从头开始；探索强度 η 滑块（0–1））</p>

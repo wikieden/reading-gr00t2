@@ -142,6 +142,8 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-
 </table>
 <p>白皮书原文给的是"280 tokens per latent frame and camera at 224 × 320"（L271–L272）和"five history frames per camera"（L6940），以及 Turbo 的"4× smaller spatial latent grid"（L328–L329）；14×20、7×10 和 2 个 latent 帧是按 <span class="arithmatex">\(r\)</span>、<span class="arithmatex">\(p\)</span>、因果 VAE 规则<strong>推算</strong>的，与原文数字吻合。</p>
 <p><strong>一句话</strong>：一路相机一个 latent 帧 = 280 个 token（Turbo 70 个）；视频 token 的多少由 VAE 压缩倍数决定。</p>
+<p><img alt="一路相机、一个 latent 帧：224 × 320 的图变成 280 个 token（Turbo 70 个）" src="../figures/02-architecture-tokens.png" />
+<em>图 2-1 · 224 × 320 的图经 VAE 和 patch 变成 280 个 token，Turbo 是 70 个</em></p>
 <h3 id="transformer2026-11-15">第二步：四类输入怎么进一个 Transformer（2026-11-15）</h3>
 <p><strong>类比：一个会议室，四种来宾，各有翻译。</strong> 会议室（2B DiT）里只说一种"内部语言"（宽度 2048 的向量）。视频来宾带 VAE 翻译；状态和动作来宾按国籍（本体）各配一个小翻译（MLP）；语言来宾不进会议室，坐在旁听席，会议室里的人随时可以回头问它（cross-attention）。</p>
 <table>

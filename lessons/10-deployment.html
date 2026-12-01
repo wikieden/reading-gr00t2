@@ -194,6 +194,8 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-
 </table>
 <p><strong>怎么验证没削坏</strong>（附录 I.1）：先做数值比对（同观测、同初始噪声，和 eager BF16 比新生成动作的 MSE，排除 padding 和已承诺的 RTC 前缀），再仿真，最后真机——成功率、完成时间、动作平滑度一起看；"数值误差小"不等于"任务能成功"。</p>
 <p><strong>一句话</strong>：复用 → TensorRT → CUDA graph → FP8 → 少步，加速 2.9–7.2×；每一步都要过真机验收。</p>
+<p><img alt="G1 Turbo 在 RTX 5090 上一层层削延迟：224.7 → 38.4 ms" src="../figures/10-deployment-waterfall.png" />
+<em>图 10-1 · G1 Turbo 在 RTX 5090 上每加一项优化后的推理延迟</em></p>
 <h3 id="noisy-prefix-rtc2026-11-15">第二步：noisy-prefix RTC——让动作块接得上（2026-11-15）</h3>
 <p><strong>类比：接力跑交棒。</strong> 下一棒（新动作块）起跑时，上一棒（已承诺执行的动作）还在跑。如果下一棒不看上一棒，交棒会撞上（跳变）；如果下一棒死盯着上一棒的每一步，又会被带偏（照抄旧计划）。最好是"大致看着上一棒的节奏起跑"。</p>
 <p><strong>问题</strong>：推理有延迟 <span class="arithmatex">\(d\)</span>，机器人在这段时间里继续执行旧块。等待会中断运动；不管延迟、异步执行又会在块与块之间产生不连续（L1468–L1471）。</p>

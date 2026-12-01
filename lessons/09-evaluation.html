@@ -199,6 +199,8 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-
 <p><strong>用法</strong>：预训练中用仿真跟踪中间 checkpoint，把最终候选缩到 3 个再上真机；数据管线改动（序列打包、混合分片采样）先在小规模训练 + 闭环仿真里验证；推理设置也先在仿真里筛（L1373–L1380）。</p>
 <p><strong>统计学的硬限制</strong>（§5，L1679–L1681）：20 次试验分得清 GR00T 2 和基线的大差距，但部署关心的是小差距——分辨 95% vs 99% 每个策略约需 285 次，99% vs 99.9% 要 1,000 次以上（双侧两比例 z 检验，α = 0.05，功效 80%）。而且 30–35% 的比较是平局（D.7）。</p>
 <p><strong>一句话</strong>：校准过的仿真和真机 Elo 相关 0.93，可以当日常筛选器；但"99% 级可靠性"靠现有试验量根本测不出来。</p>
+<p><img alt="校准过的仿真能当日常筛选器：和真机排名高度相关" src="../figures/09-evaluation-sim.png" />
+<em>图 9-1 · 仿真和真机在三种指标上的相关系数</em></p>
 <h3 id="ab-elo">动画演示：一场场盲测 A/B，怎么收敛成一张 Elo 排行榜</h3>
 <p><img alt="一场场盲测 A/B，怎么收敛成一张 Elo 排行榜" src="../animations/09-elo-arena.gif" /></p>
 <p>可交互版：<a href="../animations/09-elo-arena.html">animations/09-elo-arena.html</a>（▶ 播放、→ 单步、↺ 从头开始；"换一批随机结果"按钮）</p>

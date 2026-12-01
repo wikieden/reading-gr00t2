@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="320" viewBox="0 0 900 320">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">可靠性是三层叠出来的：预训练 → 纠错 / RL → agent</text>
+<text x="16.0" y="310.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">预训练给广度（零样本约 40%）；纠错演示（DAgger）和 RL 补精度和接触（到 88–98%）；agent 补记忆、校验和恢复（到 97–98%）。</text>
+<text x="200.0" y="92.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#1f2937" text-anchor="end" font-weight="bold">预训练</text>
+<text x="200.0" y="110.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal">广度：没见过的任务也会个大概</text>
+<rect x="210.0" y="70.0" width="224.0" height="44.0" rx="4" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="440.0" y="98.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="bold">零样本约 40%</text>
+<text x="200.0" y="158.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#1f2937" text-anchor="end" font-weight="bold">+ 纠错演示 / RL</text>
+<text x="200.0" y="176.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal">精度和接触</text>
+<rect x="210.0" y="136.0" width="520.8" height="44.0" rx="4" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="736.8" y="164.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="bold">88–98%</text>
+<text x="200.0" y="224.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#1f2937" text-anchor="end" font-weight="bold">+ agent</text>
+<text x="200.0" y="242.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal">记忆、校验、恢复</text>
+<rect x="210.0" y="202.0" width="546.0" height="44.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="762.0" y="230.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="bold">97–98%</text>
+</svg>
