@@ -69,7 +69,7 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-
 <span class="prefs" title="字号与主题"><button type="button" data-fs-step="-1" aria-label="字号变小">A−</button><button type="button" data-fs-step="1" aria-label="字号变大">A+</button><select id="ab-theme" aria-label="主题色"><option value="">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option><option value="sepia">米黄护眼</option><option value="green">豆沙绿护眼</option><option value="navy">夜蓝</option></select></span>
 </div></header>
 <div class="layout"><nav class="side" aria-label="章节"><div class="h">读懂 GR00T 2</div><a href="index.html">讲义目录</a><a href="01-what-is-a-wam.html"><span class="n">1</span>什么是 WAM：从&quot;看图出动作&quot;到&quot;先想象、再动手&quot;</a><a href="02-architecture.html"><span class="n">2</span>架构：一条序列里同时画视频、出动作</a><a href="03-pretraining-recipe.html"><span class="n">3</span>三阶段预训练与少样本适配：先学看，再学动，最后学&quot;我的身体&quot;</a><a href="04-data-mixture.html"><span class="n">4</span>数据配方：人类视频、UMI、遥操作各管什么</a><a href="05-x-adapt.html"><span class="n">5</span>X-Adapt：不遥操作，也能教机器人新任务</a><a href="06-rl-post-training.html"><span class="n">6</span>RL 后训练：让会做的事做得更稳</a><a href="07-agentic.html"><span class="n">7</span>Agentic GR00T 2：大模型当&quot;慢脑&quot;，GR00T 2 当&quot;快手&quot;</a><a href="08-humanoid.html"><span class="n">8</span>人形全身：Turbo 想动作，SONIC 保平衡</a><a href="09-evaluation.html"><span class="n">9</span>评测：盲测 A/B、Bradley-Terry Elo 和会说真话的仿真</a><a href="10-deployment.html"><span class="n">10</span>部署：从 720 ms 到 124 ms，再让动作连得上、做得比人快</a><a href="11-open-problems.html" class="cur"><span class="n">11</span>开放问题：作者自己说还不知道的事</a><a href="appendix-glossary.html">附录 · 缩写与术语表</a></nav><main>
-<h1 id="11">第 11 章 · 开放问题：作者自己说还不知道的事</h1>
+<h1 id="11">第 11 章 · 开放问题：作者自己说还不知道的事</h1><div class="run"><a class="btn" href="../animations/11-open-problems.html">▶ 打开本章可交互动画</a></div>
 <blockquote>
 <p>本章回答：GR00T 2 做完以后，作者认为哪些问题还没解决？这些问题对我自己做 WAM意味着什么？<br />
 讲解日期：2026-11-15 · 上一章：<a href="../lessons/10-deployment.html">第 10 章 部署</a> · 下一章：无（全书完）<br />
@@ -173,8 +173,13 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-
 <h3 id="2026-11-15_2">第三步：一个统一的结构，和对我的启发（2026-11-15）</h3>
 <p><strong>作者的收尾</strong>（L1744–L1747）：所有开放问题共享一个结构——<strong>怎么把稀缺资源（机器人时间、人力、机载算力）变成可靠的物理能力，并以足够的置信度测量结果、据此行动。</strong></p>
 <p><strong>一句话</strong>：把稀缺资源换成可靠能力、并且测得准——这是 GR00T 2 留下的总问题，也是做任何机器人基础模型项目的总问题。</p>
-<h3 id="_2">动画演示</h3>
-<p>本章无动画：内容是问题清单。可交互的部分是第 9 章的 Elo 计算器和样本量估算。</p>
+<h3 id="_2">动画演示：六组开放问题；可靠性越高，越难测出来</h3>
+<p><img alt="六组开放问题；可靠性越高，越难测出来" src="../animations/11-open-problems.gif" /></p>
+<p>可交互版：<a href="../animations/11-open-problems.html">animations/11-open-problems.html</a>（▶ 播放、→ 单步、↺ 从头开始；功效按钮：80% / 90%）</p>
+<p><strong>怎么看</strong>：
+1. 上半部分每步亮一组，写着它的根本约束和最典型的开放问题（第二步的表）。
+2. 下半部分每步加一行：分辨两个成功率每个策略要多少次试验（双侧两比例 z 检验，α = 0.05，公式见第 9 章），横轴是对数刻度。橙色两行是第二步的例子：95% vs 99% 要 285 次，99% vs 99.9% 要 1059 次；红虚线是后训练基准每任务的 20 次。
+3. 次数既看差多少，也看离 100% 多近：80% vs 90% 差 10 个点只要 199 次，99% vs 99.9% 只差 0.9 个点却要一千多次。把功效换成 90%，每一行都更长。</p>
 <h2 id="_3">练习与作答记录</h2>
 <p><strong>题 1</strong>（第二步 模型）：作者问"预测只是训练信号，还是推理时也有用"。设计一个实验回答它（提示：第 2 章的 2v4a → 1v2a，再往下能降到多少？）。</p>
 <blockquote>

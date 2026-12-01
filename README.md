@@ -2,7 +2,7 @@
 
 **在线阅读：<https://wikieden.github.io/reading-gr00t2/>** · [讲义目录](https://wikieden.github.io/reading-gr00t2/lessons/index.html) · [全部动画](https://wikieden.github.io/reading-gr00t2/animations/index.html) · [复习卡片](https://wikieden.github.io/reading-gr00t2/review.html) · [全部讲义书](https://wikieden.github.io/ai-books/)
 
-> 11 章 · 10 个动画（GIF + 可交互页面）· 24 张复习卡片 · 覆盖 GR00T 2 白皮书（2026-11）正文 §1–5 与附录 A–K 的主要内容
+> 11 章 · 11 个动画（GIF + 可交互页面）· 24 张复习卡片 · 覆盖 GR00T 2 白皮书（2026-11）正文 §1–5 与附录 A–K 的主要内容
 
 ## 这本书讲什么
 
@@ -14,7 +14,7 @@
 
 ## 讲解的特点
 
-- **每章一个动画**：第 1–10 章各配一个，GIF 嵌在讲义"动画演示"一节，同名 `.html` 可单步、拖滑块，目录见 [animations/README.md](https://wikieden.github.io/reading-gr00t2/animations/index.html)。
+- **每章一个动画**：第 1–11 章各配一个，GIF 嵌在讲义"动画演示"一节，同名 `.html` 可单步、拖滑块，目录见 [animations/README.md](https://wikieden.github.io/reading-gr00t2/animations/index.html)。
 - **一次一小步**：每个概念按"白话类比 → 公式（每个符号说清楚怎么读）→ 小数字亲手算一遍"讲。
 - **对照原文**：讲到原文的地方标 `materials/text/gr00t2-whitepaper.txt` 的行号（如 L130–L131）；推算出来、原文没直接写的数都标了"推算"。
 - **保留真实的学习过程**：练习与作答记录里是学习时的原话、对错和点评。
@@ -44,7 +44,7 @@
 | 8 | [人形全身](https://wikieden.github.io/reading-gr00t2/lessons/08-humanoid.html) | Turbo 1 Hz 出 80 个 token，SONIC 50 Hz 保平衡；WAM 更会吃仿真 | [▶](https://wikieden.github.io/reading-gr00t2/animations/08-multirate.html) | G17–G18 | 🟡 正文已写，练习待作答 |
 | 9 | [评测](https://wikieden.github.io/reading-gr00t2/lessons/09-evaluation.html) | 同场盲测、Bradley-Terry Elo、按任务 bootstrap、仿真相关 0.93 | [▶](https://wikieden.github.io/reading-gr00t2/animations/09-elo-arena.html) | G19–G21 | 🟡 正文已写，练习待作答 |
 | 10 | [部署](https://wikieden.github.io/reading-gr00t2/lessons/10-deployment.html) | 加速 2.9–7.2×、noisy-prefix RTC、按阶段变速快 15–26% | [▶](https://wikieden.github.io/reading-gr00t2/animations/10-latency-rtc.html) | G22–G23 | 🟡 正文已写，练习待作答 |
-| 11 | [开放问题](https://wikieden.github.io/reading-gr00t2/lessons/11-open-problems.html) | 预测什么、数据汇率、99% 可靠性怎么测 | 无 | G24 | 🟡 正文已写，练习待作答 |
+| 11 | [开放问题](https://wikieden.github.io/reading-gr00t2/lessons/11-open-problems.html) | 预测什么、数据汇率、99% 可靠性怎么测 | [▶](https://wikieden.github.io/reading-gr00t2/animations/11-open-problems.html) | G24 | 🟡 正文已写，练习待作答 |
 
 ## 联系与合作
 
