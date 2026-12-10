@@ -265,10 +265,12 @@ details{border-radius:4px}
 <h3 id="ab-elo">动画演示：一场场盲测 A/B，怎么收敛成一张 Elo 排行榜</h3>
 <p><img alt="一场场盲测 A/B，怎么收敛成一张 Elo 排行榜" src="../animations/09-elo-arena.gif" /></p>
 <p>可交互版：<a href="../animations/09-elo-arena.html">animations/09-elo-arena.html</a>（▶ 播放、→ 单步、↺ 从头开始；"换一批随机结果"按钮）</p>
-<p><strong>怎么看</strong>：
-1. 真实分差按 Tab. 13 设定（π0.5 → GR00T 1.7 +141 → GR00T 2 +95），每步一次三方同场试验（第一步）。
-2. 每步后用式 (5) 的 MM 迭代重拟合，三条线逐渐靠近各自的虚线（第二步）。
-3. 按"换一批随机结果"多跑几次，体会少量比较时估计有多不稳——这是第二步要按任务做 bootstrap 的原因。</p>
+<p><strong>怎么看</strong>：</p>
+<ol>
+<li>真实分差按 Tab. 13 设定（π0.5 → GR00T 1.7 +141 → GR00T 2 +95），每步一次三方同场试验（第一步）。</li>
+<li>每步后用式 (5) 的 MM 迭代重拟合，三条线逐渐靠近各自的虚线（第二步）。</li>
+<li>按"换一批随机结果"多跑几次，体会少量比较时估计有多不稳——这是第二步要按任务做 bootstrap 的原因。</li>
+</ol>
 <h2 id="_2">练习与作答记录</h2>
 <p><strong>题 1</strong>（第二步 胜率换算）：GR00T 2 Turbo 比 GR00T 1.7 高 109 Elo（Tab. 13），预期胜率是多少？</p>
 <blockquote>

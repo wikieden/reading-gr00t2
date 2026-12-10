@@ -141,12 +141,14 @@ details{border-radius:4px}
 <h3 id="2026-11-15">第一步：一层层削延迟（2026-11-15）</h3>
 <p><strong>类比：赶早班车的人。</strong> 先别重复做事（昨晚把衣服摆好 = 复用文本特征、预计算时间步），再换更快的交通工具（TensorRT 编译），再把固定路线背熟（CUDA graph 回放），再轻装（FP8），最后少停几站（减少去噪步数）。</p>
 <p><strong>服务架构</strong>（§4.6.1、附录 K.5）：客户端-服务端。机器人客户端发相机历史、状态、指令；服务端返回动作块；客户端缓存后按控制器频率执行，同时请求下一块。</p>
-<p><strong>削减手段</strong>（L1446–L1460）：
-1. <strong>去掉重复计算</strong>：指令不变就复用文本特征；预计算时间步条件；纯动作的去噪步复用最近一次视频步的 K/V（第 2 章的 cached pass）；
-2. <strong>编译</strong>：视频编码器和 Transformer 编成 TensorRT 引擎，用 CUDA graph 回放；
-3. <strong>量化</strong>：支持的 checkpoint 上，选定的投影层和 FFN 层用 FP8（在机器人观测上校准）；
-4. <strong>少步</strong>：在成功率和平滑度允许时减少去噪步数；
-5. <strong>服务路径</strong>：流式和预取把视频编码挪到请求之前。</p>
+<p><strong>削减手段</strong>（L1446–L1460）：</p>
+<ol>
+<li><strong>去掉重复计算</strong>：指令不变就复用文本特征；预计算时间步条件；纯动作的去噪步复用最近一次视频步的 K/V（第 2 章的 cached pass）；</li>
+<li><strong>编译</strong>：视频编码器和 Transformer 编成 TensorRT 引擎，用 CUDA graph 回放；</li>
+<li><strong>量化</strong>：支持的 checkpoint 上，选定的投影层和 FFN 层用 FP8（在机器人观测上校准）；</li>
+<li><strong>少步</strong>：在成功率和平滑度允许时减少去噪步数；</li>
+<li><strong>服务路径</strong>：流式和预取把视频编码挪到请求之前。</li>
+</ol>
 <p><strong>例子：G1 上 Turbo 的逐项瀑布</strong>（Fig. 19，500 次中位数，ms）：</p>
 <table>
 <thead>
@@ -336,9 +338,11 @@ details{border-radius:4px}
 <h3 id="_2">动画演示：一层层削延迟，再让相邻动作块接得上</h3>
 <p><img alt="一层层削延迟，再让相邻动作块接得上" src="../animations/10-latency-rtc.gif" /></p>
 <p>可交互版：<a href="../animations/10-latency-rtc.html">animations/10-latency-rtc.html</a>（▶ 播放、→ 单步、↺ 从头开始；硬件按钮：RTX 5090 / Jetson Thor）</p>
-<p><strong>怎么看</strong>：
-1. 上半部分每步亮一行 Fig. 19 的累计延迟，TensorRT 一行（橙色）缩得最多（第一步）。
-2. 下半部分依次画三种块交接：异步（接缝跳变）、干净前缀（贴着旧计划）、noisy-prefix（平滑接上又转向新目标）——曲线是示意（第二步）。</p>
+<p><strong>怎么看</strong>：</p>
+<ol>
+<li>上半部分每步亮一行 Fig. 19 的累计延迟，TensorRT 一行（橙色）缩得最多（第一步）。</li>
+<li>下半部分依次画三种块交接：异步（接缝跳变）、干净前缀（贴着旧计划）、noisy-prefix（平滑接上又转向新目标）——曲线是示意（第二步）。</li>
+</ol>
 <h2 id="_3">练习与作答记录</h2>
 <p><strong>题 1</strong>（第一步 瀑布）：Jetson Thor 上，TensorRT 这一步省了多少 ms，占基线的百分之几？FP8 那一步呢？</p>
 <blockquote>

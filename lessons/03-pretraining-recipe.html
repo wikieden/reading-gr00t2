@@ -374,10 +374,12 @@ details{border-radius:4px}
 <h3 id="losslora">动画演示：三个阶段各算哪些 loss，LoRA 为什么多练难段</h3>
 <p><img alt="三个阶段各算哪些 loss，LoRA 为什么多练难段" src="../animations/03-stages-lora.gif" /></p>
 <p>可交互版：<a href="../animations/03-stages-lora.html">animations/03-stages-lora.html</a>（▶ 播放、→ 单步、↺ 从头开始；"抓取"窗口的 loss 滑块）</p>
-<p><strong>怎么看</strong>：
-1. 上表逐列亮起：Stage 1 只有视频格，Stage 2 起有效动作标签才有动作格，Stage 3 机器人样本标"权重↑"（第一步；配比白皮书未给，只示方向）。
-2. 下半部分每步按 loss 成比例抽一个窗口，柱子是累计被抽次数（第三步）。
-3. 拖滑块改"抓取"窗口的 loss，看它被抽中的次数跟着变。</p>
+<p><strong>怎么看</strong>：</p>
+<ol>
+<li>上表逐列亮起：Stage 1 只有视频格，Stage 2 起有效动作标签才有动作格，Stage 3 机器人样本标"权重↑"（第一步；配比白皮书未给，只示方向）。</li>
+<li>下半部分每步按 loss 成比例抽一个窗口，柱子是累计被抽次数（第三步）。</li>
+<li>拖滑块改"抓取"窗口的 loss，看它被抽中的次数跟着变。</li>
+</ol>
 <h2 id="_2">练习与作答记录</h2>
 <p><strong>题 1</strong>（第一步 三阶段）：Stage 1 为什么"只预测视频、不出动作"？如果直接从 Stage 2 开始，第 1 章里那条 scaling 曲线的 0% 点和哪个设定最像？</p>
 <blockquote>

@@ -303,9 +303,11 @@ details{border-radius:4px}
 <h3 id="cps">动画演示：CPS 让去噪能探索，带记忆的基线让全对的组也有信号</h3>
 <p><img alt="CPS 让去噪能探索，带记忆的基线让全对的组也有信号" src="../animations/06-cps-grpo.gif" /></p>
 <p>可交互版：<a href="../animations/06-cps-grpo.html">animations/06-cps-grpo.html</a>（▶ 播放、→ 单步、↺ 从头开始；探索强度 η 滑块（0–1））</p>
-<p><strong>怎么看</strong>：
-1. 左图 12 条轨迹从同一个初始噪声出发；η = 0 时完全重合（确定性去噪没法探索），η 越大越散（第一步）。
-2. 右边逐次算讲义第二步的例子：b = 0.6 / 0.8，A = +0.4 / −0.8，最后对比"全成功"时普通 GRPO 与带记忆基线（第二步）。</p>
+<p><strong>怎么看</strong>：</p>
+<ol>
+<li>左图 12 条轨迹从同一个初始噪声出发；η = 0 时完全重合（确定性去噪没法探索），η 越大越散（第一步）。</li>
+<li>右边逐次算讲义第二步的例子：b = 0.6 / 0.8，A = +0.4 / −0.8，最后对比"全成功"时普通 GRPO 与带记忆基线（第二步）。</li>
+</ol>
 <h2 id="_2">练习与作答记录</h2>
 <p><strong>题 1</strong>（第一步 CPS）：在第一步例子里取 <span class="arithmatex">\(\eta=1\)</span>（<span class="arithmatex">\(\cos90°=0\)</span>，<span class="arithmatex">\(\sin90°=1\)</span>），<span class="arithmatex">\(\mu\)</span> 和 <span class="arithmatex">\(s_k\)</span> 各是多少？这时"确定部分"还剩什么？</p>
 <blockquote>

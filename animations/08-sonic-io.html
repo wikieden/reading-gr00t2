@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SONIC 输入输出接线图</title><link rel="stylesheet" href="anim.css">
+<style>
+main{max-width:800px}
+#sv .nd{cursor:pointer}
+#sv .nd rect{transition:opacity .2s}
+#sv text.t{font-size:13px}
+#sv text.s{font-size:11px;fill:var(--muted)}
+#sv text.b{font-size:11px;fill:var(--muted)}
+#sv text.el{font-size:11px;fill:var(--muted)}
+.capline{background:var(--card);border-radius:8px;padding:8px 12px;font-size:15px;min-height:48px;margin:8px 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin:6px 0}
+.legend i{display:inline-block;width:22px;height:0;border-top:2.5px solid;vertical-align:middle;margin-right:5px}
+.legend i.d{border-top-style:dashed}
+#insp h3{margin:0 0 4px;font-size:16px;font-weight:500}
+#insp .meta{font-size:13px;color:var(--muted);margin:0 0 8px}
+#insp .meta code{font-size:12px}
+.segbar{display:flex;height:16px;border-radius:4px;overflow:hidden;margin:6px 0}
+.segbar div{min-width:2px}
+#insp ul{margin:6px 0;padding-left:20px;font-size:14px}
+#insp .nt{font-size:14px;margin:6px 0 0}
+.cap #insp,.cap .legend{display:none}
+</style></head>
+<body><main>
+<h1>第 8 章 · 拆开 SONIC：输入输出接线图</h1>
+<p class="sub">配套讲义：<a href="../lessons/08-humanoid.html">第 8 章 · 人形全身：Turbo 想动作，SONIC 保平衡</a> 第四步。方块是一个向量或一个模块，连线是数据流，线上数字是维度。维度逐项对过官方开源配置（<code>sonic_release</code>）和论文的架构一节。</p>
+<div class="row"><button id="mt" class="on">训练态</button><button id="md">部署态</button></div>
+<div class="capline" id="cap"></div>
+<div class="panel"><svg id="sv" viewBox="0 0 740 566"></svg></div>
+<div class="legend">
+<span><i style="border-color:var(--accent)"></i>参考指令</span>
+<span><i style="border-color:var(--purple)"></i>token（潜变量）</span>
+<span><i style="border-color:var(--teal)"></i>本体观测</span>
+<span><i style="border-color:var(--warm)"></i>动作</span>
+<span><i class="d" style="border-color:var(--amber)"></i>仅训练：特权、奖励、更新</span>
+<span>虚线框 + 斜纹 = 仅训练可见，部署时消失</span>
+</div>
+<div class="legend">
+<span>▷ 上层给定</span><span>◉ 传感器直读</span><span>≈ 滤波 / 估计</span><span>↻ 内部推导</span><span>▣ 仿真直读（真机没有）</span>
+</div>
+<div class="row"><button id="play">▶ 讲解</button><button id="step">→ 下一步</button><button id="reset">↺ 从头开始</button></div>
+<div class="panel" id="insp"><h3>点任意方块看详情</h3><p class="meta">会显示维度怎么拼出来、真机从哪拿到、部署时还在不在。</p></div>
+<p class="note">看点：部署时还剩下的输入，真机都要能拿到。Critic 那 1645 维里有连杆位置、基座线速度这些仿真真值，真机读不到，所以只给训练时的 Critic 用，Actor 从来不看。</p>
+</main>
+<script src="anim.js"></script>
+<script>
+const sv=$('sv');
+const A=14,B=196,C=368,D=552,WA=150,WB=140,WC=150,WD=164;
+const COL={ref:'var(--accent)',lat:'var(--purple)',obs:'var(--teal)',act:'var(--warm)',train:'var(--amber)',env:'var(--muted)'};
+// 节点：x,y,w,h,标题,副标题,类别,train(仅训练),dep(仅部署),来源符号,详情
+const N={
+ ref_g1:{x:A,y:16,w:WA,h:46,t:'G1 参考动作',s:'未来 10 帧 · 640 维',g:'ref',src:'▷',
+  code:'command_multi_future_nonflat + motion_anchor_ori_b_mf_nonflat',how:'▷ 上层给定：动作库、运动规划器',
+  segs:[['未来关节位置（10 帧 × 29）',290],['未来关节速度（10 帧 × 29）',290],['未来 anchor（骨盆）姿态（10 帧 × 6）',60]],
+  note:'10 帧间隔 0.1 s，往前看 0.9 s。姿态用旋转矩阵前两列（6 个数），比四元数连续、好学。位置 290 整块在前，速度 290 在后，不是逐帧交错。'},
+ ref_tel:{x:A,y:72,w:WA,h:46,t:'VR 遥操作',s:'3 点 + 下身 · 267 维',g:'ref',src:'▷',
+  code:'command_multi_future_lower_body + vr_3point_local_target + vr_3point_local_orn_target + motion_anchor_ori_b',how:'▷ 上层给定：VR 头显和两个手柄（头、左腕、右腕）',
+  segs:[['下身关节位置（10 帧 × 12）',120],['下身关节速度（10 帧 × 12）',120],['3 点位置（3 × xyz）',9],['3 点姿态（3 × 四元数）',12],['当前 anchor 姿态',6]],
+  note:'上身只给当前帧的头和双腕（实时跟手），下身给未来 10 帧。论文叫"混合动作"编码器。'},
+ ref_smpl:{x:A,y:128,w:WA,h:46,t:'SMPL 人体动作',s:'未来 10 帧 · 840 维',g:'ref',src:'▷',
+  code:'smpl_joints_multi_future_local_nonflat + smpl_root_ori_b_multi_future + joint_pos_multi_future_wrist_for_smpl',how:'▷ 上层给定：视频或动捕估计出的人体姿态',
+  segs:[['SMPL 24 关节 xyz（10 帧 × 72）',720],['SMPL 根姿态（10 帧 × 6）',60],['腕关节参考（10 帧 × 6）',60]],
+  note:'人体帧间隔 0.02 s，比机器人参考密。输入是人的身体，不是机器人关节，所以这一路编码器同时在做"人 → 机器人"的重定向。'},
+ enc_idx:{x:A,y:186,w:WA,h:40,t:'编码器选择',s:'每路一列 · 3 维',g:'ref',src:'↻',
+  code:'encoder_index',how:'↻ 内部推导：训练时按 1 : 1 : 1 抽一路',
+  segs:[['G1',1],['遥操作',1],['SMPL',1]],note:'标记这一步走哪一路编码器。SMPL 样本会同时标上 G1（多选），方便拿同一段动作做对齐。'},
+ enc_g1:{x:B,y:16,w:WB,h:46,t:'机器人编码器',s:'MLP 2048→512',g:'lat',
+  code:'encoders.g1',how:'网络模块',segs:[['输入',640],['输出 2 × 32',64]],note:'4 层 MLP [2048, 1024, 512, 512]，SiLU 激活。三个编码器形状相同，只是输入不同。'},
+ enc_tel:{x:B,y:72,w:WB,h:46,t:'混合编码器',s:'MLP 2048→512',g:'lat',
+  code:'encoders.teleop',how:'网络模块',segs:[['输入',267],['输出 2 × 32',64]],note:'遥操作这一路。和 G1 编码器结构相同。'},
+ enc_smpl:{x:B,y:128,w:WB,h:46,t:'人体编码器',s:'MLP 2048→512',g:'lat',
+  code:'encoders.smpl',how:'网络模块',segs:[['输入',840],['输出 2 × 32',64]],note:'人体这一路。和 G1 编码器结构相同。'},
+ turbo:{x:C,y:12,w:WC,h:50,t:'GR00T 2 Turbo',s:'S1 · 直接给 token',g:'lat',dep:1,src:'▷',
+  code:'（GR00T 2 白皮书附录 H.1）',how:'▷ 上层给定：每 1 s 出一个 1.6 s 动作块 = 80 个 token',
+  segs:[['token',64]],note:'在 GR00T 2 里，S1 直接预测 SONIC 的 token，跳过三个编码器；SONIC 每 20 ms 取一个执行。遥操作采数据时也先编码成 token，所以演示直接录在这个动作空间里。'},
+ fsq:{x:C,y:72,w:WC,h:46,t:'FSQ 量化',s:'2 × 32 = 64 维',g:'lat',
+  code:'quantizers/fsq · num_fsq_levels=32 · max_num_tokens=2',how:'网络模块（没有可学参数）',
+  segs:[['token 1（32 维）',32],['token 2（32 维）',32]],
+  note:'每维取整到 32 档之一（论文叫 FSQ-32-32）。三路编码器共用这个 token 空间：同一段动作，不管从哪路进来，token 应该差不多。取整不可导，反传时用直通估计（当它是恒等）。'},
+ dec_r:{x:D,y:16,w:WD,h:46,t:'动作解码器',s:'token → 参考 640 维',g:'train',train:1,
+  code:'decoders.g1_kin',how:'网络模块，只在训练时用',segs:[['重建 G1 参考',640]],
+  note:'从 token 还原机器人参考动作。输入是人体动作时，这条"编码 → 解码"就是一个人到机器人的重定向器。部署时不需要。'},
+ aux:{x:D,y:72,w:WD,h:46,t:'辅助损失 × 5',s:'重建 · 对齐 · 循环',g:'train',train:1,
+  code:'g1_recon_and_all_latent',how:'只在训练时',segs:[['G1 重建（系数 0.01）',1],['G1↔SMPL 对齐',1],['G1↔遥操作 对齐',1],['遥操作↔SMPL 对齐',1],['SMPL 重编码循环',1]],
+  note:'对应论文式 (2)–(4)：重建损失、三路 token 两两对齐、人体 token 解码后再编码要回到机器人 token。它们更新编码器和动作解码器。'},
+ concat:{x:C,y:184,w:WC,h:46,t:'拼接',s:'64 + 930 = 994 维',g:'lat',
+  code:'token_flattened + proprioception',how:'↻ 内部推导',segs:[['token',64],['本体历史',930]],note:'控制解码器的全部输入。训练和部署完全一样，这是能直接上真机的前提。'},
+ proprio:{x:B,y:250,w:WB,h:46,t:'本体历史',s:'5 项 × 10 帧 = 930',g:'obs',src:'≈',
+  code:'local_dir_hist：gravity_dir, base_ang_vel, joint_pos, joint_vel, actions',how:'◉ 直读 + ≈ 滤波 + ↻ 推导，见下',
+  segs:[['重力方向（3 × 10）≈',30],['基座角速度（3 × 10）◉',30],['关节位置（29 × 10）◉',290],['关节速度（29 × 10）≈',290],['上一步动作（29 × 10）↻',290]],
+  note:'都在骨盆坐标系下。训练时每项加均匀噪声（如角速度 ±0.2、关节速度 ±0.5），让策略不怕真机传感器噪声。重力方向要从 IMU 姿态估计出来；上一步动作是策略自己输出的，零传感器成本。'},
+ sensors:{x:A,y:316,w:WA,h:46,t:'传感器',s:'IMU · 关节编码器',g:'obs',src:'◉',
+  code:'—',how:'◉ 传感器直读',segs:[['IMU',1],['29 个关节编码器',1]],note:'真机上本体观测全靠这两类传感器。'},
+ actor:{x:D,y:180,w:WD,h:54,t:'控制解码器',s:'= Actor · MLP 6 层',g:'act',
+  code:'decoders.g1_dyn',how:'网络模块',segs:[['输入',994],['输出',29]],
+  note:'MLP [2048, 2048, 1024, 1024, 512, 512]，SiLU。论文写作 a_t = 𝒟_c(z, s_t)：token 加本体状态，出动作。'},
+ action:{x:D,y:256,w:WD,h:42,t:'关节位置目标',s:'29 维 · 50 Hz',g:'act',
+  code:'JointPositionActionCfg · use_default_offset · clip ±20',how:'↻ 网络输出',segs:[['29 个关节',29]],
+  note:'输出是相对默认站姿的偏移。策略每 20 ms 出一次（仿真步长 5 ms × 4）。'},
+ pd:{x:D,y:318,w:WD,h:42,t:'关节 PD',s:'仿真 200 Hz · 真机 1 kHz',g:'act',
+  code:'—',how:'控制器',segs:[['29 路',29]],note:'把位置目标变成力矩。策略 50 Hz 出目标，PD 在两次之间一直跟。'},
+ robot:{x:C,y:318,w:WC,h:42,t:'G1 机器人',s:'29 自由度',g:'env',
+  code:'g1_model_12_dex · Isaac Lab 4096 并行 · trimesh 地形',how:'训练：仿真；部署：真机',segs:[['29 个关节',29]],note:'训练时是 4096 个并行仿真环境，部署时是一台真机。'},
+ priv:{x:A,y:404,w:WA,h:46,t:'特权观测',s:'仿真真值 · 1645 维',g:'train',train:1,src:'▣',
+  code:'privileged_mf_hist',how:'▣ 仿真直读：真机读不到',
+  segs:[['参考轨迹（无噪）',580],['anchor 位置',3],['anchor 姿态',6],['14 连杆位置',42],['14 连杆姿态',84],['基座线速度 × 10',30],['基座角速度 × 10',30],['关节位置 × 10',290],['关节速度 × 10',290],['上一步动作 × 10',290]],
+  note:'只给 Critic（不对称 actor-critic）。连杆位置、基座线速度在真机上要靠估计器，误差大；Critic 部署时不用，所以随便看。'},
+ critic:{x:B,y:404,w:WB,h:46,t:'Critic',s:'MLP 6 层 → 1 个值',g:'train',train:1,
+  code:'critics/mlp',how:'网络模块，只在训练时用',segs:[['输入',1645],['输出：状态价值',1]],note:'和 Actor 主干同宽 [2048, 2048, 1024, 1024, 512, 512]。只用来算优势，部署时扔掉。'},
+ ppo:{x:C,y:404,w:WC,h:46,t:'PPO 更新',s:'Actor lr 2e-5 起',g:'train',train:1,
+  code:'ppo_im_phc',how:'只在训练时',segs:[['Actor + 编码器',1],['Critic',1]],
+  note:'按 KL 自适应调学习率（目标 0.01，范围 1e-5 到 2e-4），Critic 1e-3；clip 0.2，γ 0.99，λ 0.95。梯度穿过 FSQ 一直传到编码器。'},
+ reward:{x:D,y:404,w:WD,h:46,t:'奖励与终止',s:'12 项奖励 · 5 项终止',g:'train',train:1,src:'▣',
+  code:'base_5point_local_feet_acc · base_adaptive_strict_ori_foot_xyz',how:'▣ 用仿真状态算',
+  segs:[['跟踪：anchor 位置 / 姿态',2],['跟踪：连杆位置 / 姿态 / 线速度 / 角速度',4],['跟踪：VR 关键点',1],['惩罚：动作变化、关节限位、非期望接触、抖动、踝加速度',5]],
+  note:'跟踪项都是 exp(−误差²/σ²) 的核。终止：anchor 位置和末端位置偏太多（阈值自适应）、姿态偏、脚偏、动作播完。'},
+ sampling:{x:A,y:472,w:WA,h:46,t:'自适应采样',s:'按失败率重采样',g:'train',train:1,
+  code:'adaptive_sampling · im_resample（每 250 次迭代）',how:'只在训练时',segs:[['动作库',1]],
+  note:'哪段动作老摔，就多抽它；最大权重不超过平均的 200 倍。'},
+ dr:{x:B,y:472,w:WB,h:46,t:'域随机化',s:'质量 ×0.8–2.5 · 推力',g:'train',train:1,
+  code:'events/level0_4',how:'只在训练时',segs:[['摩擦',1],['质心',1],['默认关节偏置',1],['腕和躯干质量',1],['推力',1]],
+  note:'腕和躯干质量乘 0.8–2.5（为拿东西留余量），每 4–6 s 随机推一下。'}
+};
+// 边：from,to,类别,标签,出边,入边,折线点
+const E=[
+ ['ref_g1','enc_g1','ref','640'],['ref_tel','enc_tel','ref','267'],['ref_smpl','enc_smpl','ref','840'],
+ ['enc_idx','enc_smpl','ref','选路','r','b'],
+ ['enc_g1','fsq','lat'],['enc_tel','fsq','lat'],['enc_smpl','fsq','lat'],
+ ['turbo','fsq','lat','','b','t'],
+ ['fsq','dec_r','train','token'],['dec_r','aux','train','','b','t'],
+ ['fsq','concat','lat','64','b','t'],
+ ['sensors','proprio','obs'],['proprio','concat','obs','930'],
+ ['concat','actor','act','994'],['actor','action','act','29','b','t'],['action','pd','act','','b','t'],
+ ['pd','robot','act','力矩','l','r'],['robot','sensors','obs','状态','l','r'],
+ ['robot','priv','train','','b','t'],['robot','reward','train','','b','t'],
+ ['priv','critic','train','1645'],['critic','ppo','train','价值'],['reward','ppo','train','奖励','l','r'],
+ ['ppo','actor','train','更新','b','r',[[443,546],[730,546],[730,207]]],
+ ['sampling','ref_g1','train','','l','l',[[5,495],[5,39]]],
+ ['dr','robot','train','','r','b']
+];
+const P=(n,side)=>side==='l'?[n.x,n.y+n.h/2]:side==='r'?[n.x+n.w,n.y+n.h/2]:side==='t'?[n.x+n.w/2,n.y]:[n.x+n.w/2,n.y+n.h];
+const defs=el('defs',{},sv);
+const pat=el('pattern',{id:'hatch',width:8,height:8,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},defs);
+el('rect',{width:8,height:8,fill:'var(--bg)'},pat);el('line',{x1:0,y1:0,x2:0,y2:8,stroke:'var(--line)','stroke-width':3},pat);
+for(const k in COL){const m=el('marker',{id:'ar-'+k,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:6,markerHeight:6,orient:'auto-start-reverse'},defs);el('path',{d:'M0,0 L10,5 L0,10 z',fill:COL[k]},m)}
+const band=el('g',{},sv);
+el('rect',{x:2,y:390,width:734,height:172,rx:8,fill:'none',stroke:'var(--amber)','stroke-dasharray':'4 4',opacity:.7},band);
+txt('训练回路（部署时消失）',{x:16,y:550,class:'b'},band);
+const gE=el('g',{},sv),gN=el('g',{},sv);
+const eEls=[];
+E.forEach(([f,t,k,lab,fs,ts,via])=>{
+  const a=P(N[f],fs||'r'),b=P(N[t],ts||'l');let d;
+  if(via){d='M'+a+' '+via.map(p=>'L'+p).join(' ')+' L'+b}
+  else if((fs||'r')==='b'||(fs||'r')==='t'){const my=(a[1]+b[1])/2;d=`M${a} C${a[0]},${my} ${b[0]},${my} ${b}`}
+  else{const mx=(a[0]+b[0])/2;d=`M${a} C${mx},${a[1]} ${mx},${b[1]} ${b}`}
+  const g=el('g',{},gE);
+  el('path',{d,fill:'none',stroke:COL[k],'stroke-width':1.8,'stroke-dasharray':k==='train'?'5 4':'','marker-end':`url(#ar-${k})`},g);
+  if(lab){let lx=(a[0]+b[0])/2,ly=(a[1]+b[1])/2;if(via){lx=via[1][0]-14;ly=(via[1][1]+via[2][1])/2}
+    const w=lab.length*(/[一-鿿]/.test(lab)?12:7)+6;
+    el('rect',{x:lx-w/2,y:ly-8,width:w,height:15,rx:3,fill:'var(--card)'},g);txt(lab,{x:lx,y:ly+4,class:'el','text-anchor':'middle'},g)}
+  eEls.push({f,t,k,g});
+});
+const nEls={};
+for(const id in N){const n=N[id];const g=el('g',{class:'nd'},gN);
+  el('rect',{x:n.x,y:n.y,width:n.w,height:n.h,rx:6,fill:n.train?'url(#hatch)':'var(--bg)',stroke:COL[n.g],'stroke-width':1.5,'stroke-dasharray':n.train?'5 3':''},g);
+  txt(n.t,{x:n.x+8,y:n.y+19,class:'t'},g);txt(n.s,{x:n.x+8,y:n.y+36,class:'s'},g);
+  if(n.src)txt(n.src,{x:n.x+n.w-8,y:n.y+16,class:'b','text-anchor':'end'},g);
+  g.onclick=()=>{ANIM.stop();show(id);hl([id])};nEls[id]=g}
+let mode='train';
+function setMode(m){mode=m;$('mt').classList.toggle('on',m==='train');$('md').classList.toggle('on',m==='deploy');
+  band.style.display=m==='train'?'':'none';
+  for(const id in N){const n=N[id];nEls[id].style.display=(m==='train'&&n.dep)||(m==='deploy'&&n.train)?'none':''}
+  eEls.forEach(e=>{const vis=nEls[e.f].style.display!=='none'&&nEls[e.t].style.display!=='none';e.g.style.display=vis?'':'none'})}
+function hl(ids){const on=new Set(ids||[]);const any=on.size>0;
+  for(const id in nEls){const r=nEls[id].querySelector('rect');nEls[id].style.opacity=!any||on.has(id)?1:.3;r.setAttribute('stroke-width',on.has(id)?3:1.5)}
+  eEls.forEach(e=>{e.g.style.opacity=!any||(on.has(e.f)&&on.has(e.t))?1:.15})}
+const SEGC=['var(--accent)','var(--teal)','var(--warm)','var(--purple)','var(--amber)'];
+function show(id){const n=N[id];const tot=n.segs.reduce((s,x)=>s+x[1],0);
+  const isDim=n.segs.length>1&&tot>n.segs.length;
+  $('insp').innerHTML=`<h3>${n.t}</h3><p class="meta">配置名：<code>${n.code}</code><br>真机怎么来：${n.how}<br>部署时：${n.train?'<b class="bad">消失（仅训练）</b>':n.dep?'只在部署（GR00T 2 里）出现':'还在'}</p>`+
+   (isDim?`<div class="segbar">${n.segs.map((s,i)=>`<div title="${s[0]}" style="flex:${s[1]};background:${SEGC[i%5]}"></div>`).join('')}</div>`:'')+
+   `<ul>${n.segs.map((s,i)=>`<li>${s[0]}${isDim?` — <b>${s[1]}</b>`:''}</li>`).join('')}</ul>`+(isDim?`<p class="meta">合计 ${tot} 维</p>`:'')+`<p class="nt">${n.note}</p>`}
+const STEPS=[
+ [null,[],'SONIC 的接线图：方块是向量或模块，连线是数据流，线上数字是维度。按 ▶ 按运行顺序走一遍。'],
+ ['train',['ref_g1','ref_tel','ref_smpl'],'① 三种动作指令：机器人参考 640 维、VR 遥操作 267 维、人体 SMPL 840 维。机器人和人体都给未来 10 帧。','ref_g1'],
+ ['train',['enc_idx','ref_g1','ref_tel','ref_smpl','enc_g1','enc_tel','enc_smpl'],'② 每一步只走一路编码器（编码器选择标记哪一路）；三个编码器都是同样形状的 MLP。','enc_idx'],
+ ['train',['enc_g1','enc_tel','enc_smpl','fsq'],'③ 编码结果量化成 2 个 token × 32 维 = 64 维，每维 32 档（FSQ）。三路共用这一个 token 空间。','fsq'],
+ ['train',['sensors','proprio','robot'],'④ 本体感知：重力方向、角速度、关节位置和速度、上一步动作，各取 10 帧历史，共 930 维。','proprio'],
+ ['train',['fsq','proprio','concat'],'⑤ token 64 维 + 本体 930 维 = 994 维，送进控制解码器。','concat'],
+ ['train',['concat','actor','action'],'⑥ 控制解码器（就是 Actor）输出 29 个关节位置目标，每 20 ms 一次（50 Hz）。','actor'],
+ ['train',['action','pd','robot','sensors'],'⑦ 关节 PD 把目标变成力矩；机器人一动，传感器读到新状态，又回到 ④。','pd'],
+ ['train',['fsq','dec_r','aux'],'⑧ 仅训练：动作解码器从 token 还原机器人参考；再加三路 token 两两对齐、循环一致，把共享空间拉齐。','aux'],
+ ['train',['robot','priv','critic','reward','ppo'],'⑨ 仅训练：Critic 看 1645 维特权信息（含仿真真值），12 项奖励打分，PPO 算优势。','priv'],
+ ['train',['ppo','actor','sampling','ref_g1','dr','robot'],'⑩ 仅训练：PPO 更新 Actor 和编码器；哪段动作老摔就多抽它；随机化质量和推力。','ppo'],
+ ['deploy',['turbo','fsq','concat','actor','action','pd','robot'],'⑪ 切到部署：训练回路全部消失。在 GR00T 2 里，Turbo 直接给出 token，跳过编码器。','turbo'],
+ ['deploy',['sensors','proprio','concat'],'⑫ 部署时剩下的输入，真机都要拿得到：930 维本体靠 IMU 和关节编码器；Critic 那 1645 维一项都不用。','proprio']
+];
+let k=0;
+function render(){const [m,ids,c,ins]=STEPS[k];setMode(m||'train');hl(ids);$('cap').textContent=c;if(ins)show(ins)}
+function reset(){k=0;render()}
+function next(){if(k>=STEPS.length-1)return false;k++;render();return true}
+$('mt').onclick=()=>{ANIM.stop();setMode('train');hl([])};
+$('md').onclick=()=>{ANIM.stop();setMode('deploy');hl([])};
+$('play').textContent='▶ 讲解';
+setupPlayer({captureSeed:1,reset,next},3200);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

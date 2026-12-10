@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 8 章 · 人形全身：Turbo 想动作，SONIC 保平衡 · 读懂 GR00T 2</title>
-<meta name="description" content="人形机器人要 50 Hz 保持平衡，GR00T 2 Turbo 一秒才出一次动作块，怎么配合？全身遥操作数据又贵又少，怎么用仿真扩增？">
+<meta name="description" content="人形机器人要 50 Hz 保持平衡，GR00T 2 Turbo 一秒才出一次动作块，怎么配合？全身遥操作数据又贵又少，怎么用仿真扩增？拆开 SONIC，它到底吃进什么、吐出什么？">
 <link rel="canonical" href="https://wikieden.github.io/reading-gr00t2/lessons/08-humanoid.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="wikieden">
 <meta property="og:title" content="第 8 章 · 人形全身：Turbo 想动作，SONIC 保平衡 · 读懂 GR00T 2">
-<meta property="og:description" content="人形机器人要 50 Hz 保持平衡，GR00T 2 Turbo 一秒才出一次动作块，怎么配合？全身遥操作数据又贵又少，怎么用仿真扩增？">
+<meta property="og:description" content="人形机器人要 50 Hz 保持平衡，GR00T 2 Turbo 一秒才出一次动作块，怎么配合？全身遥操作数据又贵又少，怎么用仿真扩增？拆开 SONIC，它到底吃进什么、吐出什么？">
 <meta property="og:url" content="https://wikieden.github.io/reading-gr00t2/lessons/08-humanoid.html">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://wikieden.github.io/reading-gr00t2/og.png">
@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://wikieden.github.io/reading-gr00t2/og.png">
 <meta name="twitter:title" content="第 8 章 · 人形全身：Turbo 想动作，SONIC 保平衡 · 读懂 GR00T 2">
-<meta name="twitter:description" content="人形机器人要 50 Hz 保持平衡，GR00T 2 Turbo 一秒才出一次动作块，怎么配合？全身遥操作数据又贵又少，怎么用仿真扩增？">
+<meta name="twitter:description" content="人形机器人要 50 Hz 保持平衡，GR00T 2 Turbo 一秒才出一次动作块，怎么配合？全身遥操作数据又贵又少，怎么用仿真扩增？拆开 SONIC，它到底吃进什么、吐出什么？">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
@@ -132,10 +132,10 @@ details{border-radius:4px}
 <div class="layout has-toc"><nav class="side" aria-label="章节"><div class="h">读懂 GR00T 2</div><a href="index.html">讲义目录</a><a href="01-what-is-a-wam.html"><span class="n">1</span>什么是 WAM：从&quot;看图出动作&quot;到&quot;先想象、再动手&quot;</a><a href="02-architecture.html"><span class="n">2</span>架构：一条序列里同时画视频、出动作</a><a href="03-pretraining-recipe.html"><span class="n">3</span>三阶段预训练与少样本适配：先学看，再学动，最后学&quot;我的身体&quot;</a><a href="04-data-mixture.html"><span class="n">4</span>数据配方：人类视频、UMI、遥操作各管什么</a><a href="05-x-adapt.html"><span class="n">5</span>X-Adapt：不遥操作，也能教机器人新任务</a><a href="06-rl-post-training.html"><span class="n">6</span>RL 后训练：让会做的事做得更稳</a><a href="07-agentic.html"><span class="n">7</span>Agentic GR00T 2：大模型当&quot;慢脑&quot;，GR00T 2 当&quot;快手&quot;</a><a href="08-humanoid.html" class="cur"><span class="n">8</span>人形全身：Turbo 想动作，SONIC 保平衡</a><a href="09-evaluation.html"><span class="n">9</span>评测：盲测 A/B、Bradley-Terry Elo 和会说真话的仿真</a><a href="10-deployment.html"><span class="n">10</span>部署：从 720 ms 到 124 ms，再让动作连得上、做得比人快</a><a href="11-open-problems.html"><span class="n">11</span>开放问题：作者自己说还不知道的事</a><a href="appendix-glossary.html">附录 · 缩写与术语表</a></nav><main>
 <h1 id="8-turbo-sonic">第 8 章 · 人形全身：Turbo 想动作，SONIC 保平衡</h1><div class="run"><a class="btn" href="../animations/08-multirate.html">▶ 打开本章可交互动画</a></div>
 <blockquote>
-<p>本章回答：人形机器人要 50 Hz 保持平衡，GR00T 2 Turbo 一秒才出一次动作块，怎么配合？全身遥操作数据又贵又少，怎么用仿真扩增？<br />
-讲解日期：2026-11-15 · 上一章：<a href="../lessons/07-agentic.html">第 7 章 Agentic</a> · 下一章：<a href="../lessons/09-evaluation.html">第 9 章 评测</a><br />
-对应原文：<code>materials/text/gr00t2-whitepaper.txt</code> §3.5 L834–L858、Fig. 9 L783–L827；附录 H.1 L6614–L6625、H.2 Tab. 25 L6737–L6747、H.3 Tab. 26 L6765–L6805<br />
-本章缩写：S0 / S1 / S2 = System 0 / 1 / 2（底层控制器 / 快策略 / 慢推理）；PD = Proportional-Derivative（比例 / 微分）控制；DP = Diffusion Policy（扩散 / 策略）；OOD = Out-of-Distribution（分布 / 之外）；CMA-ES = Covariance Matrix Adaptation Evolution Strategy（协方差矩阵 / 自适应 / 进化 / 策略）。全部缩写见 <a href="../lessons/appendix-glossary.html">附录 · 缩写与术语表</a></p>
+<p>本章回答：人形机器人要 50 Hz 保持平衡，GR00T 2 Turbo 一秒才出一次动作块，怎么配合？全身遥操作数据又贵又少，怎么用仿真扩增？拆开 SONIC，它到底吃进什么、吐出什么？<br />
+讲解日期：2026-11-15（第四步 2026-12-10） · 上一章：<a href="../lessons/07-agentic.html">第 7 章 Agentic</a> · 下一章：<a href="../lessons/09-evaluation.html">第 9 章 评测</a><br />
+对应原文：<code>materials/text/gr00t2-whitepaper.txt</code> §3.5 L834–L858、Fig. 9 L783–L827；附录 H.1 L6614–L6625、H.2 Tab. 25 L6737–L6747、H.3 Tab. 26 L6765–L6805；SONIC 论文 <code>cs285-deep-rl/materials/text/papers/sonic-2511.07820.txt</code> 架构一节 L832–L897；官方开源配置 <code>gear_sonic/config/</code>（<code>sonic_release</code>）<br />
+本章缩写：S0 / S1 / S2 = System 0 / 1 / 2（底层控制器 / 快策略 / 慢推理）；PD = Proportional-Derivative（比例 / 微分）控制；DP = Diffusion Policy（扩散 / 策略）；OOD = Out-of-Distribution（分布 / 之外）；CMA-ES = Covariance Matrix Adaptation Evolution Strategy（协方差矩阵 / 自适应 / 进化 / 策略）；FSQ = Finite Scalar Quantization（有限 / 标量 / 量化）；SMPL = Skinned Multi-Person Linear model（蒙皮 / 多人 / 线性 / 模型，常用人体参数化模型）；VR = Virtual Reality（虚拟现实）；IMU = Inertial Measurement Unit（惯性 / 测量 / 单元）；MLP = Multi-Layer Perceptron（多层 / 感知机）；SiLU = Sigmoid Linear Unit（S 形 / 线性 / 单元）；PPO = Proximal Policy Optimization（近端 / 策略 / 优化）。全部缩写见 <a href="../lessons/appendix-glossary.html">附录 · 缩写与术语表</a></p>
 </blockquote>
 <h2 id="_1">讲解</h2>
 <h3 id="2026-11-15">第一步：三层栈，每层一个频率（2026-11-15）</h3>
@@ -253,11 +253,13 @@ details{border-radius:4px}
 <em>图 8-1 · G1 真机四个任务上 GR00T 1.7 和 GR00T 2 Turbo 的成功率</em></p>
 <h3 id="2026-11-15_2">第三步：动作不变、换场景——以运动为中心的仿真扩增（2026-11-15）</h3>
 <p><strong>类比：同一段舞蹈，换一百个舞台录。</strong> 遥操作录下来的全身动作是宝贵的，别浪费：保持动作不变，去仿真里找"让这段动作恰好能完成任务"的桌子和物体摆放，再在很多房间里渲染。</p>
-<p><strong>流程</strong>（附录 H.3，Fig. 59）：
-1. 取一条遥操作 episode 的全身动作（只要动作）；
-2. 在 MuJoCo / Isaac Lab 里用<strong>同一个 SONIC</strong> 回放，<strong>CMA-ES</strong> 搜索场景：先拟合桌子位置、高度、偏航角，再拟合物体类型、位置、朝向；每代并行评估 48 个候选；
-3. 物理校验：只保留"双指抓住、提起、并在 30 帧、等于物体重量的扰动力下拿稳"的拟合；
-4. 同一个通过的拟合，在大量生成的房间里渲染成合成演示。</p>
+<p><strong>流程</strong>（附录 H.3，Fig. 59）：</p>
+<ol>
+<li>取一条遥操作 episode 的全身动作（只要动作）；</li>
+<li>在 MuJoCo / Isaac Lab 里用<strong>同一个 SONIC</strong> 回放，<strong>CMA-ES</strong> 搜索场景：先拟合桌子位置、高度、偏航角，再拟合物体类型、位置、朝向；每代并行评估 48 个候选；</li>
+<li>物理校验：只保留"双指抓住、提起、并在 30 帧、等于物体重量的扰动力下拿稳"的拟合；</li>
+<li>同一个通过的拟合，在大量生成的房间里渲染成合成演示。</li>
+</ol>
 <p><strong>例子：Tab. 26</strong>（G1 桌面抓放，30 次，同一份真实数据里混入仿真演示）：</p>
 <table>
 <thead>
@@ -295,13 +297,142 @@ details{border-radius:4px}
 </table>
 <p>分布外起点都是 6.7%（30 次里 2 次），加仿真后 WAM 涨到 63.3%（19 次），VLA 到 40.0%（12 次）。π0.5 在分布内加仿真反而掉了。作者的结论标题就是 <em>"WAMs Consume Simulation Data Better than VLAs"</em>（L6765）——一个合理的解释是：仿真画面和真实画面有差距，WAM 本来就在学"画面怎么变"，更能把仿真里的视觉多样性当成有用的监督；这一点白皮书没有做因果消融。</p>
 <p><strong>一句话</strong>：保持真实动作和控制器不变、只在仿真里换场景，WAM 把分布外成功率从 6.7% 拉到 63.3%，比 VLA 吃得更好。</p>
+<h3 id="sonic2026-12-10">第四步：拆开 SONIC——输入输出接线图（2026-12-10）</h3>
+<p>前三步把 SONIC 当成一个黑盒 S0：给它 token，它出关节目标。这一步把盒子拆开，看它到底吃进什么、吐出什么，哪些东西一上真机就没了。</p>
+<p><strong>类比：拆开一台咖啡机看管路。</strong> 说明书只写"放豆、出咖啡"。拆开以后才看得到：水从哪进、豆子磨成多粗、哪根管子只在出厂测试时接、回家就拔掉。SONIC 的"出厂测试管子"就是 Critic、奖励和辅助损失：训练时必须有，部署时全部拔掉。</p>
+<p><img alt="SONIC 输入输出接线图：训练态逐步讲解，最后切到部署态" src="../animations/08-sonic-io.gif" /></p>
+<p>可交互版：<a href="../animations/08-sonic-io.html">animations/08-sonic-io.html</a>（训练态 / 部署态切换；点任意方块看维度怎么拼、真机从哪拿到；▶ 按运行顺序讲一遍）</p>
+<p><strong>怎么看</strong>：</p>
+<ol>
+<li>实线框是部署时还在的，虚线框加斜纹是只在训练时有的；线上数字是维度。</li>
+<li>方块右上角的符号说明真机怎么拿到这个量：▷ 上层给定、◉ 传感器直读、≈ 滤波或估计、↻ 自己推导、▣ 只有仿真里有。</li>
+<li>讲解走到 ⑪ 会切到部署态：训练回路消失，多出 GR00T 2 Turbo 直接给 token。</li>
+</ol>
+<p><strong>先看部署时还在的那条路。</strong> 维度来自官方开源配置 <code>sonic_release</code>，逐项对过；结构对照论文架构一节（<code>cs285-deep-rl/materials/text/papers/sonic-2511.07820.txt</code> L832–L862）。</p>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>维度</th>
+<th>怎么拼出来</th>
+<th>真机从哪来</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>机器人参考动作</td>
+<td>640</td>
+<td>未来 10 帧 × 29 关节位置 290 + 速度 290 + 骨盆姿态 10 × 6 = 60</td>
+<td>上层给定：动作库、规划器</td>
+</tr>
+<tr>
+<td>VR 遥操作</td>
+<td>267</td>
+<td>下身 10 帧 × 12 关节位置 120 + 速度 120 + 头和双腕位置 9 + 姿态 12 + 当前骨盆姿态 6</td>
+<td>VR 头显和手柄</td>
+</tr>
+<tr>
+<td>人体动作（SMPL）</td>
+<td>840</td>
+<td>10 帧 × 24 关节 × xyz = 720 + 根姿态 60 + 腕关节 60</td>
+<td>视频或动捕估计</td>
+</tr>
+<tr>
+<td>三路编码器 → FSQ</td>
+<td>64</td>
+<td>每次只走一路；输出量化成 2 个 token × 32 维，每维 32 档</td>
+<td>网络</td>
+</tr>
+<tr>
+<td>本体历史</td>
+<td>930</td>
+<td>(重力方向 3 + 角速度 3 + 关节位置 29 + 关节速度 29 + 上一步动作 29) × 10 帧</td>
+<td>IMU、关节编码器；上一步动作是自己算的</td>
+</tr>
+<tr>
+<td>控制解码器（Actor）</td>
+<td>994 → 29</td>
+<td>6 层 MLP [2048, 2048, 1024, 1024, 512, 512]</td>
+<td>网络</td>
+</tr>
+<tr>
+<td>关节 PD</td>
+<td>29</td>
+<td>位置目标 → 力矩；策略 50 Hz，仿真每 5 ms 一步</td>
+<td>电机驱动</td>
+</tr>
+</tbody>
+</table>
+<p><strong>公式</strong>：</p>
+<ul>
+<li><code>a_t = 𝒟_c(z, s_t)</code> [a 下标 t 等于 D 下标 c 作用在 z 和 s 下标 t 上]：控制解码器 <code>𝒟_c</code> 吃 token z 和本体状态 <code>s_t</code>，出动作 <code>a_t</code>（论文 L854–L858）。</li>
+<li><code>dim(z) = 2 × 32 = 64</code> [z 的维度等于 2 乘 32 等于 64]：2 个 token，每个 32 维。</li>
+<li><code>dim(s_t) = (3 + 3 + 29 + 29 + 29) × 10 = 930</code> [s 下标 t 的维度等于 93 乘 10 等于 930]。</li>
+<li>Actor 输入 <code>64 + 930 = 994</code> [64 加 930 等于 994]。</li>
+</ul>
+<p><strong>例子：两个数字对一下。</strong> 机器人参考 10 帧间隔 0.1 s，只往前看 <code>9 × 0.1 = 0.9 s</code>；人体参考间隔 0.02 s，10 帧只覆盖 0.18 s，但每帧 72 个数，信息更密。这是代码配置（<code>dt_future_ref_frames = 0.1</code>、<code>smpl_dt_future_ref_frames = 0.02</code>）给的，论文正文只写了"未来若干帧"。</p>
+<p><strong>再看只在训练时存在的部分</strong>（接线图里的虚线框）：</p>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>为什么部署时不要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Critic</td>
+<td>吃 1645 维特权观测：无噪参考 580 + 骨盆位置 3 + 骨盆姿态 6 + 14 个连杆位置 42 + 姿态 84 + 基座线速度 30 + 角速度 30 + 关节位置 290 + 速度 290 + 上一步动作 290</td>
+<td>连杆真实位置、基座线速度是仿真真值，真机读不到；Critic 只用来算优势</td>
+</tr>
+<tr>
+<td>奖励与终止</td>
+<td>12 项奖励（6 项跟踪 + VR 关键点跟踪 + 5 项惩罚），5 项终止</td>
+<td>要用仿真状态打分</td>
+</tr>
+<tr>
+<td>动作解码器 + 辅助损失</td>
+<td>token 还原机器人参考；三路 token 两两对齐；人体 token 解码再编码要回到机器人 token</td>
+<td>只为把共享空间学好</td>
+</tr>
+<tr>
+<td>自适应采样、域随机化</td>
+<td>老摔的动作多抽；腕和躯干质量 ×0.8–2.5，每 4–6 s 推一下</td>
+<td>训练手段</td>
+</tr>
+</tbody>
+</table>
+<p>总损失（论文式 (1)，L868）：<code>L = L_ppo + L_recon + L_token + L_cycle</code>。这种"Critic 看特权、Actor 只看部署可得"的做法叫<strong>非对称 actor-critic</strong>（论文 L894–L897），原理见<a href="https://wikieden.github.io/robot-motion-rl/lessons/04-sim2real.html">《机器人运控与强化学习》第 4 章第三步</a>；奖励核和终止条件的写法见<a href="https://wikieden.github.io/robot-motion-rl/lessons/02-tracking-mdp.html">第 2 章</a>。</p>
+<p><strong>和 GR00T 2 怎么接上。</strong> 部署态里多了一个方块：GR00T 2 Turbo 直接输出 token，<strong>跳过三个编码器</strong>。这就是第一步说的"latent token 当动作空间"：S0 每 20 ms 消费一份 64 维 token（SONIC 内部是 2 个 32 维 token），Turbo 每秒给 80 份。遥操作采数据时，操作员的动作走"混合编码器"变成同一种 token，所以演示天然录在 Turbo 要预测的空间里。</p>
+<p><strong>场景代码：自己拼观测时最容易错的地方。</strong> 下面按官方配置的顺序拼 Actor 输入，并检查维度：</p>
+<pre><code class="language-python">import torch
+
+T, J = 10, 29                       # 10 帧历史，29 个关节
+hist = {                            # 每项形状 (batch, T, d)，旧帧在前
+    &quot;gravity_dir&quot;:  torch.zeros(1, T, 3),
+    &quot;base_ang_vel&quot;: torch.zeros(1, T, 3),
+    &quot;joint_pos&quot;:    torch.zeros(1, T, J),   # 相对默认站姿
+    &quot;joint_vel&quot;:    torch.zeros(1, T, J),
+    &quot;actions&quot;:      torch.zeros(1, T, J),   # 上一步策略输出，不是电机读数
+}
+# 按项拼接：先把一项的 10 帧摊平，再接下一项（不是逐帧交错）
+proprio = torch.cat([v.flatten(1) for v in hist.values()], dim=-1)
+token = torch.zeros(1, 2, 32).flatten(1)    # 2 个 FSQ token × 32 维
+actor_in = torch.cat([token, proprio], dim=-1)
+assert proprio.shape[-1] == 930 and actor_in.shape[-1] == 994
+</code></pre>
+<p>真机部署时，拼接顺序、关节顺序（Isaac Lab 的关节序）、四元数实部在前还是在后，任何一处和训练不一致，策略都会直接摔。官方部署文档也要求"所有启用观测的总维度必须等于模型输入维度"。</p>
+<p><strong>一句话</strong>：SONIC 部署时只吃 994 维（64 维 token + 930 维本体历史），出 29 个关节目标；Critic 的 1645 维特权信息、奖励和辅助损失都只活在训练里。Turbo 直接给 token，所以 GR00T 2 能跳过编码器指挥全身。</p>
 <h3 id="turbo-sonic-20-ms">动画演示：Turbo 一秒想一次，SONIC 每 20 ms 走一格</h3>
 <p><img alt="Turbo 一秒想一次，SONIC 每 20 ms 走一格" src="../animations/08-multirate.gif" /></p>
 <p>可交互版：<a href="../animations/08-multirate.html">animations/08-multirate.html</a>（▶ 播放、→ 单步、↺ 从头开始；S1 推理延迟滑块（40–500 ms））</p>
-<p><strong>怎么看</strong>：
-1. 每个彩色长条是一个 1.6 s / 80 token 的动作块，浅色前段是推理时间（第一步）。
-2. 竖线是新块到达、S0 切换的时刻；黑色游标是 S0 当前执行的那一格（每格 20 ms），底部细刻度是 1 kHz 的 PD。
-3. 拖延迟滑块，看"新块到达时旧块还剩"怎么变。</p>
+<p><strong>怎么看</strong>：</p>
+<ol>
+<li>每个彩色长条是一个 1.6 s / 80 token 的动作块，浅色前段是推理时间（第一步）。</li>
+<li>竖线是新块到达、S0 切换的时刻；黑色游标是 S0 当前执行的那一格（每格 20 ms），底部细刻度是 1 kHz 的 PD。</li>
+<li>拖延迟滑块，看"新块到达时旧块还剩"怎么变。</li>
+</ol>
 <h2 id="_2">练习与作答记录</h2>
 <p><strong>题 1</strong>（第一步 频率）：如果 Turbo 推理慢到 800 ms，1 Hz 重规划、1.6 s 动作块的设计还够吗？重叠区剩多少？</p>
 <blockquote>
@@ -315,14 +446,19 @@ details{border-radius:4px}
 <blockquote>
 <p>作答：（待作答）</p>
 </blockquote>
+<p><strong>题 4</strong>（第四步 接线图）：如果把 Critic 那 1645 维里的"基座线速度"挪给 Actor 用，训练分数可能更高。上真机时会出什么问题？要补哪个模块才能用？</p>
+<blockquote>
+<p>作答：（待作答）</p>
+</blockquote>
 <h2 id="_3">口诀</h2>
 <blockquote>
 <p>一秒一想一点六，八十令牌二十毫；<br />
 平衡交给 SONIC 管，PD 千赫跟到底；<br />
-舞步不变换舞台，WAM 吃仿更长进。</p>
+舞步不变换舞台，WAM 吃仿更长进；<br />
+六四令牌九三零，九九四进二九出，特权只喂评论家。</p>
 </blockquote>
 <h2 id="_4">本章复习卡片</h2>
-<p>G17、G18（练习做完后，按答错、卡住的地方再补。）</p>
+<p>G17、G18、G25、G26（练习做完后，按答错、卡住的地方再补。）</p>
 <h2 id="_5">附录 · 延伸阅读</h2>
 <h3 id="_6">推荐阅读</h3>
 <table>
@@ -345,9 +481,19 @@ details{border-radius:4px}
 <td>latent 动作接口、真机任务、仿真扩增</td>
 </tr>
 <tr>
-<td>SONIC（Luo et al., 2026）</td>
-<td>全文（待下载）</td>
-<td>全身运动 latent 和控制器</td>
+<td>★ SONIC（Luo et al., 2025）</td>
+<td><code>cs285-deep-rl/materials/text/papers/sonic-2511.07820.txt</code> 架构一节 L832–L897、FSQ 消融 L1045–L1077、Table S1 L1609–L1657</td>
+<td>三路编码器、通用 token、非对称 critic（第四步）</td>
+</tr>
+<tr>
+<td>SONIC 官方开源配置</td>
+<td><code>gear_sonic/config/exp/manager/universal_token/all_modes/sonic_release.yaml</code> 及其引用的 observations、rewards、terminations</td>
+<td>每个观测项的确切维度和拼接顺序</td>
+</tr>
+<tr>
+<td><a href="https://wikieden.github.io/robot-motion-rl/lessons/02-tracking-mdp.html">《机器人运控与强化学习》第 2、4、5 章</a></td>
+<td>观测 / 奖励 / 终止；特权信息；自适应采样</td>
+<td>第四步训练回路的基础</td>
 </tr>
 <tr>
 <td><code>cs285-deep-rl</code> 运控专题</td>
@@ -364,6 +510,8 @@ details{border-radius:4px}
 <h3 id="_7">数学原理</h3>
 <ul>
 <li><strong>多速率控制</strong>：慢层输出被快层按时间插值/逐格消费；慢层周期 &lt; 动作块时长，才能无缝衔接。</li>
+<li><strong>有限标量量化（FSQ）</strong>：每维先压到有界区间再四舍五入到 L 档，码本是 L 的 D 次方个格点，不用学码本；取整不可导，反传用直通估计（当成恒等）。</li>
+<li><strong>非对称 actor-critic</strong>：Critic 只用来估优势、部署时扔掉，所以它可以看真机拿不到的仿真真值；Actor 只能看部署可得的观测。</li>
 <li><strong>CMA-ES</strong>：无梯度的进化优化，按协方差矩阵自适应地采样候选，适合"回放成功 / 失败"这种不可微目标。</li>
 </ul>
 <h3 id="_8">公式清单</h3>
@@ -382,6 +530,22 @@ details{border-radius:4px}
 <tr>
 <td>重叠 = 块时长 − 重规划周期</td>
 <td>留给推理的余量</td>
+</tr>
+<tr>
+<td><code>a_t = 𝒟_c(z, s_t)</code></td>
+<td>控制解码器：token 加本体状态出动作</td>
+</tr>
+<tr>
+<td><code>994 = 2 × 32 + (3 + 3 + 29 + 29 + 29) × 10</code></td>
+<td>SONIC Actor 输入维度</td>
+</tr>
+<tr>
+<td><code>1645 = 580 + 3 + 6 + 42 + 84 + 30 + 30 + 290 + 290 + 290</code></td>
+<td>Critic 特权观测维度</td>
+</tr>
+<tr>
+<td><code>L = L_ppo + L_recon + L_token + L_cycle</code></td>
+<td>SONIC 总损失（论文式 (1)）</td>
 </tr>
 </tbody>
 </table>

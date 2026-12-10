@@ -398,10 +398,12 @@ details{border-radius:4px}
 <h3 id="token">动画演示：一张图变成多少 token，去噪时谁被重算</h3>
 <p><img alt="一张图变成多少 token，去噪时谁被重算" src="../animations/02-token-flow.gif" /></p>
 <p>可交互版：<a href="../animations/02-token-flow.html">animations/02-token-flow.html</a>（▶ 播放、→ 单步、↺ 从头开始；去噪配置按钮：2v4a（YAM）/ 2v2a（Dexter）/ 1v2a（G1 Turbo））</p>
-<p><strong>怎么看</strong>：
-1. 前三步：原图 → VAE 网格 → 2×2 patch，左 GR00T 2 得 280、右 Turbo 得 70（第一步）。
-2. 第四步：3 路 × 4 个 latent 帧，视频 token 3,360 对 840（第四步的代价账）。
-3. 下方时间轴：joint 事件视频和动作一起亮；cached 事件视频格变成虚线"复用 K/V"，只有动作被重算（第三步）。</p>
+<p><strong>怎么看</strong>：</p>
+<ol>
+<li>前三步：原图 → VAE 网格 → 2×2 patch，左 GR00T 2 得 280、右 Turbo 得 70（第一步）。</li>
+<li>第四步：3 路 × 4 个 latent 帧，视频 token 3,360 对 840（第四步的代价账）。</li>
+<li>下方时间轴：joint 事件视频和动作一起亮；cached 事件视频格变成虚线"复用 K/V"，只有动作被重算（第三步）。</li>
+</ol>
 <h2 id="_2">练习与作答记录</h2>
 <p><strong>题 1</strong>（第一步 token 数）：如果相机分辨率改成 448 × 640，其他不变，GR00T 2 每路每 latent 帧多少 token？Turbo 呢？</p>
 <blockquote>

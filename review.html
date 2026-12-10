@@ -292,6 +292,18 @@ details{border-radius:4px}
 <summary>答案</summary>
 <p>保持遥操作的全身动作不变，在仿真里用同一个 SONIC 回放，CMA-ES 拟合桌子和物体摆放；只保留"抓住、提起、在等重扰动力下拿稳"的拟合；再在大量生成房间里渲染。G1 分布外抓放：Turbo 6.7 → 63.3%，GR00T 1.7 6.7 → 40.0%。</p>
 </details>
+<h3 id="g25-sonic-actor">G25 · SONIC 部署时 Actor 吃多少维？怎么拆？出多少维？</h3>
+<p>来源：<a href="lessons/08-humanoid.html">第 8 章 · 第四步</a> · 加入 2026-12-10 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<p>994 维 = 64 维 token（2 个 FSQ token × 32 维，每维 32 档）+ 930 维本体历史（重力方向 3 + 角速度 3 + 关节位置 29 + 关节速度 29 + 上一步动作 29，各 10 帧）。出 29 个关节位置目标（相对默认站姿），50 Hz。token 来自三路编码器之一（机器人参考 640 / VR 遥操作 267 / SMPL 人体 840），在 GR00T 2 里由 Turbo 直接给出。</p>
+</details>
+<h3 id="g26-sonic-critic-1645">G26 · SONIC 哪些部分只在训练时存在？为什么 Critic 可以看 1645 维特权信息？</h3>
+<p>来源：<a href="lessons/08-humanoid.html">第 8 章 · 第四步</a> · 加入 2026-12-10 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<p>只在训练：Critic（1645 维特权观测：无噪参考、14 个连杆位置和姿态、基座线速度等仿真真值）、12 项奖励和 5 项终止、动作解码器和辅助损失（重建 + 三路 token 对齐 + 循环一致）、自适应采样、域随机化。Critic 只用来算优势，部署时扔掉，所以可以看真机读不到的量（非对称 actor-critic）；Actor 只看部署可得的观测，训练和部署输入完全一样。</p>
+</details>
 <h2 id="_5">评测与部署</h2>
 <h3 id="g19-bradley-terry-elo">G19 · Bradley-Terry 和 Elo 的公式？分差怎么换成胜率？</h3>
 <p>来源：<a href="lessons/09-evaluation.html">第 9 章 · 第二步</a> · 加入 2026-11-15 · 复习记录：</p>
