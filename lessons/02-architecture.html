@@ -273,6 +273,9 @@ details{border-radius:4px}
 </tbody>
 </table>
 <p><strong>一句话</strong>：视频、状态、动作在同一条序列里做 self-attention，语言走 cross-attention；只有每本体的小 MLP 是"本体专属"的，主干全部共享。</p>
+<blockquote>
+<p>模型接线图把这张表画成了节点图：四类输入各自的编码器汇进主序列，再进 <a href="https://wikieden.github.io/ai-books/io-board/?m=gr00t2&amp;n=dit">DiT 主干</a>，点它能一路钻到一层 DiT 和自注意力的算子。GR00T 2 代码还没开源，算子层按底座推定，图里每个维度都标了核对等级。</p>
+</blockquote>
 <h3 id="flow-matching2026-11-15">第三步：flow matching，视频和动作一起去噪（2026-11-15）</h3>
 <p><strong>类比：雾里同时找两条路。</strong> 第 1 章说的"想象未来"和"出动作"不是先后两步，而是在同一场雾里一起往前走：每走一步，视频那条路清楚一点，动作那条路也清楚一点，而且动作那条路一直参考视频那条路当前的样子。</p>
 <p><strong>公式。</strong> 用 <span class="arithmatex">\(x_0\)</span> 表示干净数据、<span class="arithmatex">\(\epsilon\sim\mathcal N(0,I)\)</span> 表示噪声、<span class="arithmatex">\(\sigma\in[0,1]\)</span> 是噪声水平（读作 sigma，1 = 纯噪声、0 = 干净）：</p>

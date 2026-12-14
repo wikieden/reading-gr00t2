@@ -302,6 +302,7 @@ details{border-radius:4px}
 <p><strong>类比：拆开一台咖啡机看管路。</strong> 说明书只写"放豆、出咖啡"。拆开以后才看得到：水从哪进、豆子磨成多粗、哪根管子只在出厂测试时接、回家就拔掉。SONIC 的"出厂测试管子"就是 Critic、奖励和辅助损失：训练时必须有，部署时全部拔掉。</p>
 <p><img alt="SONIC 输入输出接线图：训练态逐步讲解，最后切到部署态" src="../animations/08-sonic-io.gif" /></p>
 <p>可交互版：<a href="../animations/08-sonic-io.html">animations/08-sonic-io.html</a>（训练态 / 部署态切换；点任意方块看维度怎么拼、真机从哪拿到；▶ 按运行顺序讲一遍）</p>
+<p>完整版在<a href="https://wikieden.github.io/ai-books/io-board/?m=sonic">模型接线图 · SONIC</a>：这张图里的每个方块在那里拆到单项（78 个节点：每段观测、12 张奖励卡片带公式、5 项终止、域随机化），节点组可以展开收起。比如 <a href="https://wikieden.github.io/ai-books/io-board/?m=sonic&amp;n=r_vr">VR 关键点跟踪奖励</a>、<a href="https://wikieden.github.io/ai-books/io-board/?m=sonic&amp;n=g_priv">Critic 的 1645 维特权观测</a>。</p>
 <p><strong>怎么看</strong>：</p>
 <ol>
 <li>实线框是部署时还在的，虚线框加斜纹是只在训练时有的；线上数字是维度。</li>
