@@ -1,6 +1,22 @@
 <!doctype html>
-<html lang="zh"><head><link rel="canonical" href="https://wikieden.github.io/reading-gr00t2/animations/03-stages-lora.html"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>三阶段预训练与 LoRA 窗口采样</title><link rel="stylesheet" href="anim.css"></head>
+<html lang="zh"><head><meta name="description" content="三阶段预训练与 LoRA 窗口采样 · 三阶段预训练与少样本适配：先学看，再学动，最后学&quot;我的身体&quot;：《读懂 GR00T 2》第 3 章 · 三阶段预训练与少样本适配：先学看，再学动，最后学&quot;我的身体&quot;的可交互动画，可以播放自动演示、单步推进、拖动参数看结果怎么变。">
+<link rel="canonical" href="https://wikieden.github.io/reading-gr00t2/animations/03-stages-lora.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="三阶段预训练与 LoRA 窗口采样 · 三阶段预训练与少样本适配：先学看，再学动，最后学&quot;我的身体&quot; · 读懂 GR00T 2">
+<meta property="og:description" content="三阶段预训练与 LoRA 窗口采样 · 三阶段预训练与少样本适配：先学看，再学动，最后学&quot;我的身体&quot;：《读懂 GR00T 2》第 3 章 · 三阶段预训练与少样本适配：先学看，再学动，最后学&quot;我的身体&quot;的可交互动画，可以播放自动演示、单步推进、拖动参数看结果怎么变。">
+<meta property="og:url" content="https://wikieden.github.io/reading-gr00t2/animations/03-stages-lora.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/reading-gr00t2/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="三阶段预训练与 LoRA 窗口采样 · 三阶段预训练与少样本适配：先学看，再学动，最后学&quot;我的身体&quot; · 读懂 GR00T 2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/reading-gr00t2/og.png">
+<meta name="twitter:title" content="三阶段预训练与 LoRA 窗口采样 · 三阶段预训练与少样本适配：先学看，再学动，最后学&quot;我的身体&quot; · 读懂 GR00T 2">
+<meta name="twitter:description" content="三阶段预训练与 LoRA 窗口采样 · 三阶段预训练与少样本适配：先学看，再学动，最后学&quot;我的身体&quot;：《读懂 GR00T 2》第 3 章 · 三阶段预训练与少样本适配：先学看，再学动，最后学&quot;我的身体&quot;的可交互动画，可以播放自动演示、单步推进、拖动参数看结果怎么变。">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"三阶段预训练与 LoRA 窗口采样 · 三阶段预训练与少样本适配：先学看，再学动，最后学\"我的身体\"","url":"https://wikieden.github.io/reading-gr00t2/animations/03-stages-lora.html","description":"三阶段预训练与 LoRA 窗口采样 · 三阶段预训练与少样本适配：先学看，再学动，最后学\"我的身体\"：《读懂 GR00T 2》第 3 章 · 三阶段预训练与少样本适配：先学看，再学动，最后学\"我的身体\"的可交互动画，可以播放自动演示、单步推进、拖动参数看结果怎么变。","learningResourceType":"interactive simulation","inLanguage":"zh-CN","isPartOf":{"@id":"https://wikieden.github.io/reading-gr00t2/#book"},"author":{"@id":"https://wikieden.github.io/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"读懂 GR00T 2","item":"https://wikieden.github.io/reading-gr00t2/"},{"@type":"ListItem","position":3,"name":"动画","item":"https://wikieden.github.io/reading-gr00t2/animations/"},{"@type":"ListItem","position":4,"name":"三阶段预训练与 LoRA 窗口采样 · 三阶段预训练与少样本适配：先学看，再学动，最后学\"我的身体\""}]}]}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三阶段预训练与 LoRA 窗口采样 · 三阶段预训练与少样本适配：先学看，再学动，最后学&quot;我的身体&quot; · 读懂 GR00T 2</title><link rel="stylesheet" href="anim.css"></head>
 <body><main>
 <h1>第 3 章 · 三个阶段各算哪些 loss，LoRA 为什么多练难段</h1>
 <p class="sub">配套讲义：<a href="../lessons/03-pretraining-recipe.html">第 3 章 · 三阶段预训练与少样本适配：先学看，再学动，最后学&quot;我的身体&quot;</a>。上半张表按 §4.1 的描述画（"权重↑"只表示方向，白皮书没给具体配比）；下半张是讲义第三步的 4 个窗口（真实是每条 episode 100 个）。</p>

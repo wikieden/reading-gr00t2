@@ -1,6 +1,22 @@
 <!doctype html>
-<html lang="zh"><head><link rel="canonical" href="https://wikieden.github.io/reading-gr00t2/animations/05-x-adapt-ablation.html"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UMI 到 YAM 的消融</title><link rel="stylesheet" href="anim.css"></head>
+<html lang="zh"><head><meta name="description" content="UMI 到 YAM 的消融 · X-Adapt：不遥操作，也能教机器人新任务：《读懂 GR00T 2》第 5 章 · X-Adapt：不遥操作，也能教机器人新任务的可交互动画，可以播放自动演示、单步推进、拖动参数看结果怎么变。">
+<link rel="canonical" href="https://wikieden.github.io/reading-gr00t2/animations/05-x-adapt-ablation.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="UMI 到 YAM 的消融 · X-Adapt：不遥操作，也能教机器人新任务 · 读懂 GR00T 2">
+<meta property="og:description" content="UMI 到 YAM 的消融 · X-Adapt：不遥操作，也能教机器人新任务：《读懂 GR00T 2》第 5 章 · X-Adapt：不遥操作，也能教机器人新任务的可交互动画，可以播放自动演示、单步推进、拖动参数看结果怎么变。">
+<meta property="og:url" content="https://wikieden.github.io/reading-gr00t2/animations/05-x-adapt-ablation.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/reading-gr00t2/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="UMI 到 YAM 的消融 · X-Adapt：不遥操作，也能教机器人新任务 · 读懂 GR00T 2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/reading-gr00t2/og.png">
+<meta name="twitter:title" content="UMI 到 YAM 的消融 · X-Adapt：不遥操作，也能教机器人新任务 · 读懂 GR00T 2">
+<meta name="twitter:description" content="UMI 到 YAM 的消融 · X-Adapt：不遥操作，也能教机器人新任务：《读懂 GR00T 2》第 5 章 · X-Adapt：不遥操作，也能教机器人新任务的可交互动画，可以播放自动演示、单步推进、拖动参数看结果怎么变。">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"UMI 到 YAM 的消融 · X-Adapt：不遥操作，也能教机器人新任务","url":"https://wikieden.github.io/reading-gr00t2/animations/05-x-adapt-ablation.html","description":"UMI 到 YAM 的消融 · X-Adapt：不遥操作，也能教机器人新任务：《读懂 GR00T 2》第 5 章 · X-Adapt：不遥操作，也能教机器人新任务的可交互动画，可以播放自动演示、单步推进、拖动参数看结果怎么变。","learningResourceType":"interactive simulation","inLanguage":"zh-CN","isPartOf":{"@id":"https://wikieden.github.io/reading-gr00t2/#book"},"author":{"@id":"https://wikieden.github.io/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"读懂 GR00T 2","item":"https://wikieden.github.io/reading-gr00t2/"},{"@type":"ListItem","position":3,"name":"动画","item":"https://wikieden.github.io/reading-gr00t2/animations/"},{"@type":"ListItem","position":4,"name":"UMI 到 YAM 的消融 · X-Adapt：不遥操作，也能教机器人新任务"}]}]}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UMI 到 YAM 的消融 · X-Adapt：不遥操作，也能教机器人新任务 · 读懂 GR00T 2</title><link rel="stylesheet" href="anim.css"></head>
 <body><main>
 <h1>第 5 章 · 演示定任务、玩耍定身体：哪一步不能省</h1>
 <p class="sub">配套讲义：<a href="../lessons/05-x-adapt.html">第 5 章 · X-Adapt：不遥操作，也能教机器人新任务</a>。数据：白皮书 Tab. 17（UMI → YAM，零遥操作）。每行只改默认配置里的一项；成功率 %，传送带是 50 件里分对的比例。</p>
