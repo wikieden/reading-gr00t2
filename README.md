@@ -17,6 +17,7 @@
 - **每章一个动画**：第 1–11 章各配一个，GIF 嵌在讲义"动画演示"一节，同名 `.html` 可单步、拖滑块，目录见 [animations/README.md](https://wikieden.github.io/reading-gr00t2/animations/index.html)。
 - **一次一小步**：每个概念按"白话类比 → 公式（每个符号说清楚怎么读）→ 小数字亲手算一遍"讲。
 - **关键步骤配静态图**：11 张图嵌在讲解里（图 N-1），数字照抄白皮书原表：两种 loss 吃什么数据、token 怎么来、三阶段预训练、人类视频的标注层、X-Adapt 配方、RL 后训练四条路线、可靠性三层、G1 真机结果、仿真和真机的相关、延迟瀑布、开放问题的统一结构。
+- **每章都有代码对照**：solutions/chapter-code/ 里每章一个 NumPy 模块，配测试核对和讲义一致、配 notebook 一格一格跑；只算讲过的例子，不提前给练习答案。
 - **对照原文**：讲到原文的地方标 `materials/text/gr00t2-whitepaper.txt` 的行号（如 L130–L131）；推算出来、原文没直接写的数都标了"推算"。
 - **保留真实的学习过程**：练习与作答记录里是学习时的原话、对错和点评。
 - **术语不设门槛**：缩写第一次出现就给英文全称并逐词解释，全书缩写见 [缩写与术语表](https://wikieden.github.io/reading-gr00t2/lessons/appendix-glossary.html)。

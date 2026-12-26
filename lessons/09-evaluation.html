@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://wikieden.github.io/reading-gr00t2/og.png">
 <meta name="twitter:title" content="第 9 章 · 评测：盲测 A/B、Bradley-Terry Elo 和会说真话的仿真 · 读懂 GR00T 2">
 <meta name="twitter:description" content="真机成功率每天都在漂，几个月的评测怎么还能互相比较？&quot;GR00T 2 比 π0.5 强 236 Elo&quot;是怎么算出来的、有多可信？仿真能不能代替一部分真机评测？">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/reading-gr00t2/lessons/09-evaluation.html#article","headline":"第 9 章 · 评测：盲测 A/B、Bradley-Terry Elo 和会说真话的仿真","url":"https://wikieden.github.io/reading-gr00t2/lessons/09-evaluation.html","description":"真机成功率每天都在漂，几个月的评测怎么还能互相比较？\"GR00T 2 比 π0.5 强 236 Elo\"是怎么算出来的、有多可信？仿真能不能代替一部分真机评测？","inLanguage":"zh-CN","image":"https://wikieden.github.io/reading-gr00t2/og.png","dateModified":"2026-12-10","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/reading-gr00t2/#book"},"mainEntityOfPage":"https://wikieden.github.io/reading-gr00t2/lessons/09-evaluation.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"读懂 GR00T 2","item":"https://wikieden.github.io/reading-gr00t2/"},{"@type":"ListItem","position":3,"name":"第 9 章 · 评测：盲测 A/B、Bradley-Terry Elo 和会说真话的仿真"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/reading-gr00t2/lessons/09-evaluation.html#article","headline":"第 9 章 · 评测：盲测 A/B、Bradley-Terry Elo 和会说真话的仿真","url":"https://wikieden.github.io/reading-gr00t2/lessons/09-evaluation.html","description":"真机成功率每天都在漂，几个月的评测怎么还能互相比较？\"GR00T 2 比 π0.5 强 236 Elo\"是怎么算出来的、有多可信？仿真能不能代替一部分真机评测？","inLanguage":"zh-CN","image":"https://wikieden.github.io/reading-gr00t2/og.png","dateModified":"2026-12-26","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/reading-gr00t2/#book"},"mainEntityOfPage":"https://wikieden.github.io/reading-gr00t2/lessons/09-evaluation.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"读懂 GR00T 2","item":"https://wikieden.github.io/reading-gr00t2/"},{"@type":"ListItem","position":3,"name":"第 9 章 · 评测：盲测 A/B、Bradley-Terry Elo 和会说真话的仿真"}]}]}</script>
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
@@ -131,7 +131,10 @@ details{border-radius:4px}
 <span class="prefs" title="字号与主题"><button type="button" data-fs-step="-1" aria-label="字号变小">A−</button><button type="button" data-fs-step="1" aria-label="字号变大">A+</button><select id="ab-theme" aria-label="主题色"><option value="">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option><option value="sepia">米黄护眼</option><option value="green">豆沙绿护眼</option><option value="navy">夜蓝</option></select></span>
 </div></header>
 <div class="layout has-toc"><nav class="side" aria-label="章节"><div class="h">读懂 GR00T 2</div><a href="index.html">讲义目录</a><a href="01-what-is-a-wam.html"><span class="n">1</span>什么是 WAM：从&quot;看图出动作&quot;到&quot;先想象、再动手&quot;</a><a href="02-architecture.html"><span class="n">2</span>架构：一条序列里同时画视频、出动作</a><a href="03-pretraining-recipe.html"><span class="n">3</span>三阶段预训练与少样本适配：先学看，再学动，最后学&quot;我的身体&quot;</a><a href="04-data-mixture.html"><span class="n">4</span>数据配方：人类视频、UMI、遥操作各管什么</a><a href="05-x-adapt.html"><span class="n">5</span>X-Adapt：不遥操作，也能教机器人新任务</a><a href="06-rl-post-training.html"><span class="n">6</span>RL 后训练：让会做的事做得更稳</a><a href="07-agentic.html"><span class="n">7</span>Agentic GR00T 2：大模型当&quot;慢脑&quot;，GR00T 2 当&quot;快手&quot;</a><a href="08-humanoid.html"><span class="n">8</span>人形全身：Turbo 想动作，SONIC 保平衡</a><a href="09-evaluation.html" class="cur"><span class="n">9</span>评测：盲测 A/B、Bradley-Terry Elo 和会说真话的仿真</a><a href="10-deployment.html"><span class="n">10</span>部署：从 720 ms 到 124 ms，再让动作连得上、做得比人快</a><a href="11-open-problems.html"><span class="n">11</span>开放问题：作者自己说还不知道的事</a><a href="appendix-glossary.html">附录 · 缩写与术语表</a></nav><main>
-<h1 id="9-abbradley-terry-elo">第 9 章 · 评测：盲测 A/B、Bradley-Terry Elo 和会说真话的仿真</h1><div class="run"><a class="btn" href="../animations/09-elo-arena.html">▶ 打开本章可交互动画</a></div>
+<h1 id="9-abbradley-terry-elo">第 9 章 · 评测：盲测 A/B、Bradley-Terry Elo 和会说真话的仿真</h1><div class="run"><a class="btn" href="../animations/09-elo-arena.html">▶ 打开本章可交互动画</a><a class="btn" href="https://colab.research.google.com/github/wikieden/reading-gr00t2/blob/main/code/notebooks/ch09_evaluation.ipynb" target="_blank" rel="noopener">在 Colab 运行本章代码</a><a class="btn" href="../code/notebooks/ch09_evaluation.ipynb" download>下载 notebook</a><details><summary>本地运行</summary><pre><code>git clone https://github.com/wikieden/reading-gr00t2
+cd reading-gr00t2/code/notebooks
+pip install jupyterlab torch numpy
+jupyter lab ch09_evaluation.ipynb</code></pre><p>也可以下载后直接用 VS Code 打开 .ipynb 运行。需要 GPU 的章节在 Colab 里选「代码执行程序 → 更改运行时类型 → GPU」。</p></details></div>
 <blockquote>
 <p>本章回答：真机成功率每天都在漂，几个月的评测怎么还能互相比较？"GR00T 2 比 π0.5 强 236 Elo"是怎么算出来的、有多可信？仿真能不能代替一部分真机评测？<br />
 讲解日期：2026-11-15 · 上一章：<a href="../lessons/08-humanoid.html">第 8 章 人形全身</a> · 下一章：<a href="../lessons/10-deployment.html">第 10 章 部署</a><br />
@@ -373,8 +376,78 @@ details{border-radius:4px}
 </tr>
 </tbody>
 </table>
-<h3 id="_9">代码对照</h3>
-<p>本章暂无代码对照：G2-M4（Bradley-Terry + 按任务 bootstrap 脚本）完成后补 <code>ch09_evaluation.py</code>，核对"100 Elo = 64%、236 Elo ≈ 80%"。</p><nav class="pager"><a href="08-humanoid.html">← 第 8 章 · 人形全身：Turbo 想动作，SONIC 保平衡</a><a href="10-deployment.html">第 10 章 · 部署：从 720 ms 到 124 ms，再让动作连得上、做得比人快 →</a></nav>
+<h3 id="_9">代码对照：把本章的数字用代码算一遍</h3>
+<blockquote>
+<p>用 Python + NumPy 把讲义里讲过的数算一遍，不算练习题。代码在仓库本地 <code>gr00t2/solutions/chapter-code/ch09_evaluation.py</code>，配套测试 <code>tests/test_ch01_11.py</code>，notebook 在 <code>notebooks/ch09_evaluation.ipynb</code>。Mac 上直接能跑，不需要 GPU：</p>
+<pre><code class="language-bash">cd gr00t2/solutions/chapter-code
+uv run python ch09_evaluation.py
+uv run pytest tests/test_ch01_11.py -k ch09
+</code></pre>
+</blockquote>
+<p><strong>讲义 ↔ 代码</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>讲义</th>
+<th>公式</th>
+<th>写法</th>
+<th>跑出来</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第二步 100 分</td>
+<td><span class="arithmatex">\(1/(1+10^{-\Delta/400})\)</span></td>
+<td><code>win_prob(100)</code></td>
+<td>64.0%</td>
+</tr>
+<tr>
+<td>第二步 95 分</td>
+<td>同上</td>
+<td><code>win_prob(95)</code></td>
+<td>63.3%</td>
+</tr>
+<tr>
+<td>第二步 236 分</td>
+<td>同上</td>
+<td><code>win_prob(236)</code></td>
+<td>79.6%</td>
+</tr>
+<tr>
+<td>第二步 按任务 bootstrap</td>
+<td>重抽任务，不重抽单次试验</td>
+<td><code>bootstrap_diff(tables, 2, 1, 300, rng)</code></td>
+<td>95% 区间 [33, 125]（模拟数据）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键几行</strong>：</p>
+<pre><code class="language-python">def fit_bt(wins: np.ndarray, anchor: float = 1.0, iters: int = 300) -&gt; np.ndarray:
+    p = np.ones(len(wins))
+    n = wins + wins.T
+    for _ in range(iters):
+        denom = (n / (p[:, None] + p[None, :])).sum(axis=1) + anchor / (p + 1)
+        p = (wins.sum(axis=1) + anchor / 2) / denom
+    return p
+
+def bootstrap_diff(tables: np.ndarray, i: int, j: int, rounds: int, rng: np.random.Generator) -&gt; np.ndarray:
+    out = []
+    for _ in range(rounds):
+        pick = rng.integers(0, len(tables), size=len(tables))
+        e = to_elo(fit_bt(tables[pick].sum(axis=0), iters=100))
+        out.append(e[i] - e[j])
+    return np.array(out)
+</code></pre>
+<p><strong>代码里才看得到的 2 件事</strong>：</p>
+<ul>
+<li>用讲义里的分差当真值，模拟 38 个任务、每个 5 次，再反推 Elo：得到 1361 / 1532 / 1607，真值是 1374 / 1515 / 1610，差十几分。这次模拟的区间 [33, 125] 盖住了真实分差 95；换一个随机种子，区间会移动，约 20 次里有 1 次盖不住，这正是"95%"的意思。</li>
+<li>锚点（和强度 1 的虚拟对手打平一场）防的是全胜：10 比 0 时，虚拟场次的权重从 1 降到 0.01，分差就从 581 涨到 1323；完全去掉会涨到无穷大。</li>
+</ul>
+<p><strong>自己改一改</strong>（不影响练习答案）：</p>
+<ul>
+<li>把 38 个任务改成 10 个，看 bootstrap 区间宽了多少。</li>
+<li>把 <code>rng</code> 的种子换成 3，看区间有没有盖住真实分差 95。</li>
+</ul><nav class="pager"><a href="08-humanoid.html">← 第 8 章 · 人形全身：Turbo 想动作，SONIC 保平衡</a><a href="10-deployment.html">第 10 章 · 部署：从 720 ms 到 124 ms，再让动作连得上、做得比人快 →</a></nav>
 </main><aside class="otoc" aria-label="本页目录"><div class="h">本页</div><a href="#_1">讲解</a><a href="#_2">练习与作答记录</a><a href="#_3">口诀</a><a href="#_4">本章复习卡片</a><a href="#_5">附录 · 延伸阅读</a><div class="sep"><div class="h">在图谱里</div><a href="https://wikieden.github.io/ai-books/graph/#c:gr00t2:09-evaluation">本章的概念和跨书链接 →</a><a href="https://wikieden.github.io/ai-books/routes/">它在哪条学习路线上 →</a></div></aside></div>
 <div class="wk-foot"><span class="wk-q">觉得有用？</span><span class="wk-gh"><a href="https://github.com/wikieden/reading-gr00t2" title="在 GitHub 上给 reading-gr00t2 点星"><img src="https://img.shields.io/github/stars/wikieden/reading-gr00t2?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span><a href="https://wikieden.github.io/">← 回个人主页</a></div>
 <footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/reading-gr00t2">github.com/wikieden/reading-gr00t2</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
